@@ -321,4 +321,20 @@ public class Cte {
 
     }
 
+    /**
+     * Metodo para Evento Apropriação de Crédito Presumido (211110), enviado pelo tomador do serviço
+     * prestado por TAC (NFF ou PAA) ou MEI. Autorizado só na SVRS, qualquer que seja a UF (NT 2026.004).
+     *
+     * @param configuracoesCte
+     * @param evento
+     * @param valida
+     * @return
+     * @throws CteException
+     */
+    public static TRetEvento apropriacaoCreditoPresumido(ConfiguracoesCte configuracoesCte, TEvento evento, boolean valida) throws CteException {
+
+        return ApropriacaoCreditoPresumido.eventoApropriacaoCreditoPresumido(ConfiguracoesUtil.iniciaConfiguracoes(configuracoesCte), evento, valida);
+
+    }
+
 }

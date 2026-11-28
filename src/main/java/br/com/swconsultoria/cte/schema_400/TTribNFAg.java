@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.03.21 às 07:12:45 PM BRT 
+// Gerado em: 2026.11.28 às 11:19:48 AM BRT 
 //
 
 
@@ -30,6 +30,7 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="cClassTrib" type="{http://www.portalfiscal.inf.br/cte}TcClassTrib"/>
  *         &lt;element name="indDoacao" type="{http://www.portalfiscal.inf.br/cte}TIndDoacao" minOccurs="0"/>
  *         &lt;element name="gIBSCBS" type="{http://www.portalfiscal.inf.br/cte}TCIBS" minOccurs="0"/>
+ *         &lt;element name="gTribSN" type="{http://www.portalfiscal.inf.br/cte}TTribSN" minOccurs="0"/>
  *         &lt;element name="gEstornoCred" type="{http://www.portalfiscal.inf.br/cte}TEstornoCred" minOccurs="0"/>
  *       &lt;/sequence>
  *     &lt;/restriction>
@@ -45,6 +46,7 @@ import javax.xml.bind.annotation.XmlType;
     "cClassTrib",
     "indDoacao",
     "gibscbs",
+    "gTribSN",
     "gEstornoCred"
 })
 public class TTribNFAg {
@@ -56,6 +58,7 @@ public class TTribNFAg {
     protected String indDoacao;
     @XmlElement(name = "gIBSCBS")
     protected TCIBS gibscbs;
+    protected TTribSN gTribSN;
     protected TEstornoCred gEstornoCred;
 
     /**
@@ -152,6 +155,30 @@ public class TTribNFAg {
      */
     public void setGIBSCBS(TCIBS value) {
         this.gibscbs = value;
+    }
+
+    /**
+     * Obtém o valor da propriedade gTribSN.
+     * 
+     * @return
+     *     possible object is
+     *     {@link TTribSN }
+     *     
+     */
+    public TTribSN getGTribSN() {
+        return gTribSN;
+    }
+
+    /**
+     * Define o valor da propriedade gTribSN.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link TTribSN }
+     *     
+     */
+    public void setGTribSN(TTribSN value) {
+        this.gTribSN = value;
     }
 
     /**

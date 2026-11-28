@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.09.26 às 07:36:17 PM BRT 
+// Gerado em: 2026.11.28 às 11:19:48 AM BRT 
 //
 
 
@@ -174,6 +174,14 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link TTribSN }
+     * 
+     */
+    public TTribSN createTTribSN() {
+        return new TTribSN();
+    }
+
+    /**
      * Create an instance of {@link TMonofasia }
      * 
      */
@@ -267,14 +275,6 @@ public class ObjectFactory {
      */
     public Aquav.DetCont.InfDoc createAquavDetContInfDoc() {
         return new Aquav.DetCont.InfDoc();
-    }
-
-    /**
-     * Create an instance of {@link Ferrov.TrafMut }
-     * 
-     */
-    public Ferrov.TrafMut createFerrovTrafMut() {
-        return new Ferrov.TrafMut();
     }
 
     /**
@@ -419,6 +419,14 @@ public class ObjectFactory {
      */
     public TCTe.InfCte.Ide createTCTeInfCteIde() {
         return new TCTe.InfCte.Ide();
+    }
+
+    /**
+     * Create an instance of {@link Ferrov.TrafMut }
+     * 
+     */
+    public Ferrov.TrafMut createFerrovTrafMut() {
+        return new Ferrov.TrafMut();
     }
 
     /**
@@ -662,14 +670,6 @@ public class ObjectFactory {
     }
 
     /**
-     * Create an instance of {@link GTVeProc }
-     * 
-     */
-    public GTVeProc createGTVeProc() {
-        return new GTVeProc();
-    }
-
-    /**
      * Create an instance of {@link TConsSitCTe }
      * 
      */
@@ -683,6 +683,14 @@ public class ObjectFactory {
      */
     public TConsStatServ createTConsStatServ() {
         return new TConsStatServ();
+    }
+
+    /**
+     * Create an instance of {@link GTVeProc }
+     * 
+     */
+    public GTVeProc createGTVeProc() {
+        return new GTVeProc();
     }
 
     /**
@@ -1222,6 +1230,14 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link TImp.GICMSPrevistoPagtoAntecip }
+     * 
+     */
+    public TImp.GICMSPrevistoPagtoAntecip createTImpGICMSPrevistoPagtoAntecip() {
+        return new TImp.GICMSPrevistoPagtoAntecip();
+    }
+
+    /**
      * Create an instance of {@link TIBSCBSMonoTot.GCBS }
      * 
      */
@@ -1302,6 +1318,14 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link TIBSCBSTot.GTribSN }
+     * 
+     */
+    public TIBSCBSTot.GTribSN createTIBSCBSTotGTribSN() {
+        return new TIBSCBSTot.GTribSN();
+    }
+
+    /**
      * Create an instance of {@link TIBSCBSTot.GEstornoCred }
      * 
      */
@@ -1323,6 +1347,22 @@ public class ObjectFactory {
      */
     public TIBSCBSTot.GIBS.GIBSMun createTIBSCBSTotGIBSGIBSMun() {
         return new TIBSCBSTot.GIBS.GIBSMun();
+    }
+
+    /**
+     * Create an instance of {@link TTribSN.GIBSSN }
+     * 
+     */
+    public TTribSN.GIBSSN createTTribSNGIBSSN() {
+        return new TTribSN.GIBSSN();
+    }
+
+    /**
+     * Create an instance of {@link TTribSN.GCBSSN }
+     * 
+     */
+    public TTribSN.GCBSSN createTTribSNGCBSSN() {
+        return new TTribSN.GCBSSN();
     }
 
     /**
@@ -1438,6 +1478,14 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link TImpOS.GICMSPrevistoPagtoAntecip }
+     * 
+     */
+    public TImpOS.GICMSPrevistoPagtoAntecip createTImpOSGICMSPrevistoPagtoAntecip() {
+        return new TImpOS.GICMSPrevistoPagtoAntecip();
+    }
+
+    /**
      * Create an instance of {@link TUnidCarga.LacUnidCarga }
      * 
      */
@@ -1515,14 +1563,6 @@ public class ObjectFactory {
      */
     public Aquav.DetCont.InfDoc.InfNFe createAquavDetContInfDocInfNFe() {
         return new Aquav.DetCont.InfDoc.InfNFe();
-    }
-
-    /**
-     * Create an instance of {@link Ferrov.TrafMut.FerroEnv }
-     * 
-     */
-    public Ferrov.TrafMut.FerroEnv createFerrovTrafMutFerroEnv() {
-        return new Ferrov.TrafMut.FerroEnv();
     }
 
     /**
@@ -1854,6 +1894,22 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link TCTe.InfCte.Ide.GMultaJuros }
+     * 
+     */
+    public TCTe.InfCte.Ide.GMultaJuros createTCTeInfCteIdeGMultaJuros() {
+        return new TCTe.InfCte.Ide.GMultaJuros();
+    }
+
+    /**
+     * Create an instance of {@link Ferrov.TrafMut.FerroEnv }
+     * 
+     */
+    public Ferrov.TrafMut.FerroEnv createFerrovTrafMutFerroEnv() {
+        return new Ferrov.TrafMut.FerroEnv();
+    }
+
+    /**
      * Create an instance of {@link TCTeOS.InfCTeSupl }
      * 
      */
@@ -2019,6 +2075,14 @@ public class ObjectFactory {
      */
     public TCTeOS.InfCte.Ide.GPagAntecipado createTCTeOSInfCteIdeGPagAntecipado() {
         return new TCTeOS.InfCte.Ide.GPagAntecipado();
+    }
+
+    /**
+     * Create an instance of {@link TCTeOS.InfCte.Ide.GMultaJuros }
+     * 
+     */
+    public TCTeOS.InfCte.Ide.GMultaJuros createTCTeOSInfCteIdeGMultaJuros() {
+        return new TCTeOS.InfCte.Ide.GMultaJuros();
     }
 
     /**
@@ -2315,6 +2379,14 @@ public class ObjectFactory {
      */
     public TCTeSimp.InfCte.Ide.GPagAntecipado createTCTeSimpInfCteIdeGPagAntecipado() {
         return new TCTeSimp.InfCte.Ide.GPagAntecipado();
+    }
+
+    /**
+     * Create an instance of {@link TCTeSimp.InfCte.Ide.GMultaJuros }
+     * 
+     */
+    public TCTeSimp.InfCte.Ide.GMultaJuros createTCTeSimpInfCteIdeGMultaJuros() {
+        return new TCTeSimp.InfCte.Ide.GMultaJuros();
     }
 
     /**

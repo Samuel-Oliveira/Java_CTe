@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.09.26 às 07:33:33 PM BRT 
+// Gerado em: 2026.11.28 às 11:19:48 AM BRT 
 //
 
 
@@ -91,6 +91,7 @@ import org.w3c.dom.Element;
  *                                 &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
  *                                   &lt;whiteSpace value="preserve"/>
  *                                   &lt;enumeration value="1"/>
+ *                                   &lt;enumeration value="2"/>
  *                                   &lt;enumeration value="3"/>
  *                                   &lt;enumeration value="4"/>
  *                                   &lt;enumeration value="7"/>
@@ -176,6 +177,17 @@ import org.w3c.dom.Element;
  *                                   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *                                     &lt;sequence maxOccurs="99">
  *                                       &lt;element name="chDFePagAnt" type="{http://www.portalfiscal.inf.br/cte}TChDFe"/>
+ *                                     &lt;/sequence>
+ *                                   &lt;/restriction>
+ *                                 &lt;/complexContent>
+ *                               &lt;/complexType>
+ *                             &lt;/element>
+ *                             &lt;element name="gMultaJuros" minOccurs="0">
+ *                               &lt;complexType>
+ *                                 &lt;complexContent>
+ *                                   &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *                                     &lt;sequence>
+ *                                       &lt;element name="chCTeRef" type="{http://www.portalfiscal.inf.br/cte}TChDFe"/>
  *                                     &lt;/sequence>
  *                                   &lt;/restriction>
  *                                 &lt;/complexContent>
@@ -372,6 +384,7 @@ import org.w3c.dom.Element;
  *                                 &lt;/restriction>
  *                               &lt;/simpleType>
  *                             &lt;/element>
+ *                             &lt;element name="tpRegimeIBSCBS" type="{http://www.portalfiscal.inf.br/cte}TRegimeIBSCBS" minOccurs="0"/>
  *                           &lt;/sequence>
  *                         &lt;/restriction>
  *                       &lt;/complexContent>
@@ -543,6 +556,7 @@ import org.w3c.dom.Element;
  *                               &lt;/element>
  *                             &lt;/sequence>
  *                             &lt;element name="vPrest" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+ *                             &lt;element name="vPrestLiq" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
  *                             &lt;element name="vRec" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
  *                             &lt;element name="Comp" maxOccurs="unbounded" minOccurs="0">
  *                               &lt;complexType>
@@ -563,6 +577,7 @@ import org.w3c.dom.Element;
  *                                 &lt;/complexContent>
  *                               &lt;/complexType>
  *                             &lt;/element>
+ *                             &lt;element name="IBSCBS" type="{http://www.portalfiscal.inf.br/cte}TTribCTe" minOccurs="0"/>
  *                             &lt;choice>
  *                               &lt;element name="infNFe" maxOccurs="unbounded">
  *                                 &lt;complexType>
@@ -761,7 +776,6 @@ import org.w3c.dom.Element;
  *                                 &lt;/complexContent>
  *                               &lt;/complexType>
  *                             &lt;/element>
- *                             &lt;element name="IBSCBS" type="{http://www.portalfiscal.inf.br/cte}TTribCTe" minOccurs="0"/>
  *                           &lt;/sequence>
  *                         &lt;/restriction>
  *                       &lt;/complexContent>
@@ -784,7 +798,9 @@ import org.w3c.dom.Element;
  *                         &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
  *                           &lt;sequence>
  *                             &lt;element name="vTPrest" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+ *                             &lt;element name="vTPrestLiq" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
  *                             &lt;element name="vTRec" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+ *                             &lt;element name="IBSCBSTot" type="{http://www.portalfiscal.inf.br/cte}TIBSCBSTot" minOccurs="0"/>
  *                             &lt;element name="vTotDFe" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
  *                           &lt;/sequence>
  *                         &lt;/restriction>
@@ -1106,6 +1122,7 @@ public class TCTeSimp {
      *                       &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
      *                         &lt;whiteSpace value="preserve"/>
      *                         &lt;enumeration value="1"/>
+     *                         &lt;enumeration value="2"/>
      *                         &lt;enumeration value="3"/>
      *                         &lt;enumeration value="4"/>
      *                         &lt;enumeration value="7"/>
@@ -1191,6 +1208,17 @@ public class TCTeSimp {
      *                         &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
      *                           &lt;sequence maxOccurs="99">
      *                             &lt;element name="chDFePagAnt" type="{http://www.portalfiscal.inf.br/cte}TChDFe"/>
+     *                           &lt;/sequence>
+     *                         &lt;/restriction>
+     *                       &lt;/complexContent>
+     *                     &lt;/complexType>
+     *                   &lt;/element>
+     *                   &lt;element name="gMultaJuros" minOccurs="0">
+     *                     &lt;complexType>
+     *                       &lt;complexContent>
+     *                         &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *                           &lt;sequence>
+     *                             &lt;element name="chCTeRef" type="{http://www.portalfiscal.inf.br/cte}TChDFe"/>
      *                           &lt;/sequence>
      *                         &lt;/restriction>
      *                       &lt;/complexContent>
@@ -1387,6 +1415,7 @@ public class TCTeSimp {
      *                       &lt;/restriction>
      *                     &lt;/simpleType>
      *                   &lt;/element>
+     *                   &lt;element name="tpRegimeIBSCBS" type="{http://www.portalfiscal.inf.br/cte}TRegimeIBSCBS" minOccurs="0"/>
      *                 &lt;/sequence>
      *               &lt;/restriction>
      *             &lt;/complexContent>
@@ -1558,6 +1587,7 @@ public class TCTeSimp {
      *                     &lt;/element>
      *                   &lt;/sequence>
      *                   &lt;element name="vPrest" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+     *                   &lt;element name="vPrestLiq" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
      *                   &lt;element name="vRec" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
      *                   &lt;element name="Comp" maxOccurs="unbounded" minOccurs="0">
      *                     &lt;complexType>
@@ -1578,6 +1608,7 @@ public class TCTeSimp {
      *                       &lt;/complexContent>
      *                     &lt;/complexType>
      *                   &lt;/element>
+     *                   &lt;element name="IBSCBS" type="{http://www.portalfiscal.inf.br/cte}TTribCTe" minOccurs="0"/>
      *                   &lt;choice>
      *                     &lt;element name="infNFe" maxOccurs="unbounded">
      *                       &lt;complexType>
@@ -1776,7 +1807,6 @@ public class TCTeSimp {
      *                       &lt;/complexContent>
      *                     &lt;/complexType>
      *                   &lt;/element>
-     *                   &lt;element name="IBSCBS" type="{http://www.portalfiscal.inf.br/cte}TTribCTe" minOccurs="0"/>
      *                 &lt;/sequence>
      *               &lt;/restriction>
      *             &lt;/complexContent>
@@ -1799,7 +1829,9 @@ public class TCTeSimp {
      *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
      *                 &lt;sequence>
      *                   &lt;element name="vTPrest" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+     *                   &lt;element name="vTPrestLiq" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
      *                   &lt;element name="vTRec" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+     *                   &lt;element name="IBSCBSTot" type="{http://www.portalfiscal.inf.br/cte}TIBSCBSTot" minOccurs="0"/>
      *                   &lt;element name="vTotDFe" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
      *                 &lt;/sequence>
      *               &lt;/restriction>
@@ -3632,6 +3664,7 @@ public class TCTeSimp {
          *           &lt;/element>
          *         &lt;/sequence>
          *         &lt;element name="vPrest" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+         *         &lt;element name="vPrestLiq" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
          *         &lt;element name="vRec" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
          *         &lt;element name="Comp" maxOccurs="unbounded" minOccurs="0">
          *           &lt;complexType>
@@ -3652,6 +3685,7 @@ public class TCTeSimp {
          *             &lt;/complexContent>
          *           &lt;/complexType>
          *         &lt;/element>
+         *         &lt;element name="IBSCBS" type="{http://www.portalfiscal.inf.br/cte}TTribCTe" minOccurs="0"/>
          *         &lt;choice>
          *           &lt;element name="infNFe" maxOccurs="unbounded">
          *             &lt;complexType>
@@ -3740,8 +3774,10 @@ public class TCTeSimp {
             "cMunFim",
             "xMunFim",
             "vPrest",
+            "vPrestLiq",
             "vRec",
             "comp",
+            "ibscbs",
             "infNFe",
             "infDocAnt"
         })
@@ -3757,10 +3793,13 @@ public class TCTeSimp {
             protected String xMunFim;
             @XmlElement(required = true)
             protected String vPrest;
+            protected String vPrestLiq;
             @XmlElement(required = true)
             protected String vRec;
             @XmlElement(name = "Comp")
             protected List<TCTeSimp.InfCte.Det.Comp> comp;
+            @XmlElement(name = "IBSCBS")
+            protected TTribCTe ibscbs;
             protected List<TCTeSimp.InfCte.Det.InfNFe> infNFe;
             protected List<TCTeSimp.InfCte.Det.InfDocAnt> infDocAnt;
             @XmlAttribute(name = "nItem", required = true)
@@ -3887,6 +3926,30 @@ public class TCTeSimp {
             }
 
             /**
+             * Obtém o valor da propriedade vPrestLiq.
+             * 
+             * @return
+             *     possible object is
+             *     {@link String }
+             *     
+             */
+            public String getVPrestLiq() {
+                return vPrestLiq;
+            }
+
+            /**
+             * Define o valor da propriedade vPrestLiq.
+             * 
+             * @param value
+             *     allowed object is
+             *     {@link String }
+             *     
+             */
+            public void setVPrestLiq(String value) {
+                this.vPrestLiq = value;
+            }
+
+            /**
              * Obtém o valor da propriedade vRec.
              * 
              * @return
@@ -3937,6 +4000,30 @@ public class TCTeSimp {
                     comp = new ArrayList<TCTeSimp.InfCte.Det.Comp>();
                 }
                 return this.comp;
+            }
+
+            /**
+             * Obtém o valor da propriedade ibscbs.
+             * 
+             * @return
+             *     possible object is
+             *     {@link TTribCTe }
+             *     
+             */
+            public TTribCTe getIBSCBS() {
+                return ibscbs;
+            }
+
+            /**
+             * Define o valor da propriedade ibscbs.
+             * 
+             * @param value
+             *     allowed object is
+             *     {@link TTribCTe }
+             *     
+             */
+            public void setIBSCBS(TTribCTe value) {
+                this.ibscbs = value;
             }
 
             /**
@@ -4546,6 +4633,7 @@ public class TCTeSimp {
          *             &lt;/restriction>
          *           &lt;/simpleType>
          *         &lt;/element>
+         *         &lt;element name="tpRegimeIBSCBS" type="{http://www.portalfiscal.inf.br/cte}TRegimeIBSCBS" minOccurs="0"/>
          *       &lt;/sequence>
          *     &lt;/restriction>
          *   &lt;/complexContent>
@@ -4564,7 +4652,8 @@ public class TCTeSimp {
             "xFant",
             "enderEmit",
             "crt",
-            "isufEmit"
+            "isufEmit",
+            "tpRegimeIBSCBS"
         })
         public static class Emit {
 
@@ -4585,6 +4674,7 @@ public class TCTeSimp {
             protected String crt;
             @XmlElement(name = "ISUFEmit")
             protected String isufEmit;
+            protected String tpRegimeIBSCBS;
 
             /**
              * Obtém o valor da propriedade cnpj.
@@ -4802,6 +4892,30 @@ public class TCTeSimp {
                 this.isufEmit = value;
             }
 
+            /**
+             * Obtém o valor da propriedade tpRegimeIBSCBS.
+             * 
+             * @return
+             *     possible object is
+             *     {@link String }
+             *     
+             */
+            public String getTpRegimeIBSCBS() {
+                return tpRegimeIBSCBS;
+            }
+
+            /**
+             * Define o valor da propriedade tpRegimeIBSCBS.
+             * 
+             * @param value
+             *     allowed object is
+             *     {@link String }
+             *     
+             */
+            public void setTpRegimeIBSCBS(String value) {
+                this.tpRegimeIBSCBS = value;
+            }
+
         }
 
 
@@ -4861,6 +4975,7 @@ public class TCTeSimp {
          *             &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
          *               &lt;whiteSpace value="preserve"/>
          *               &lt;enumeration value="1"/>
+         *               &lt;enumeration value="2"/>
          *               &lt;enumeration value="3"/>
          *               &lt;enumeration value="4"/>
          *               &lt;enumeration value="7"/>
@@ -4951,6 +5066,17 @@ public class TCTeSimp {
          *             &lt;/complexContent>
          *           &lt;/complexType>
          *         &lt;/element>
+         *         &lt;element name="gMultaJuros" minOccurs="0">
+         *           &lt;complexType>
+         *             &lt;complexContent>
+         *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+         *                 &lt;sequence>
+         *                   &lt;element name="chCTeRef" type="{http://www.portalfiscal.inf.br/cte}TChDFe"/>
+         *                 &lt;/sequence>
+         *               &lt;/restriction>
+         *             &lt;/complexContent>
+         *           &lt;/complexType>
+         *         &lt;/element>
          *       &lt;/sequence>
          *     &lt;/restriction>
          *   &lt;/complexContent>
@@ -4989,7 +5115,8 @@ public class TCTeSimp {
             "xJust",
             "gCompraGov",
             "tpPagAnt",
-            "gPagAntecipado"
+            "gPagAntecipado",
+            "gMultaJuros"
         })
         public static class Ide {
 
@@ -5048,6 +5175,7 @@ public class TCTeSimp {
             protected TCompraGovReduzido gCompraGov;
             protected String tpPagAnt;
             protected TCTeSimp.InfCte.Ide.GPagAntecipado gPagAntecipado;
+            protected TCTeSimp.InfCte.Ide.GMultaJuros gMultaJuros;
 
             /**
              * Obtém o valor da propriedade cuf.
@@ -5745,6 +5873,85 @@ public class TCTeSimp {
                 this.gPagAntecipado = value;
             }
 
+            /**
+             * Obtém o valor da propriedade gMultaJuros.
+             * 
+             * @return
+             *     possible object is
+             *     {@link TCTeSimp.InfCte.Ide.GMultaJuros }
+             *     
+             */
+            public TCTeSimp.InfCte.Ide.GMultaJuros getGMultaJuros() {
+                return gMultaJuros;
+            }
+
+            /**
+             * Define o valor da propriedade gMultaJuros.
+             * 
+             * @param value
+             *     allowed object is
+             *     {@link TCTeSimp.InfCte.Ide.GMultaJuros }
+             *     
+             */
+            public void setGMultaJuros(TCTeSimp.InfCte.Ide.GMultaJuros value) {
+                this.gMultaJuros = value;
+            }
+
+
+            /**
+             * <p>Classe Java de anonymous complex type.
+             * 
+             * <p>O seguinte fragmento do esquema especifica o conteúdo esperado contido dentro desta classe.
+             * 
+             * <pre>
+             * &lt;complexType>
+             *   &lt;complexContent>
+             *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+             *       &lt;sequence>
+             *         &lt;element name="chCTeRef" type="{http://www.portalfiscal.inf.br/cte}TChDFe"/>
+             *       &lt;/sequence>
+             *     &lt;/restriction>
+             *   &lt;/complexContent>
+             * &lt;/complexType>
+             * </pre>
+             * 
+             * 
+             */
+            @XmlAccessorType(XmlAccessType.FIELD)
+            @XmlType(name = "", propOrder = {
+                "chCTeRef"
+            })
+            public static class GMultaJuros {
+
+                @XmlElement(required = true)
+                protected String chCTeRef;
+
+                /**
+                 * Obtém o valor da propriedade chCTeRef.
+                 * 
+                 * @return
+                 *     possible object is
+                 *     {@link String }
+                 *     
+                 */
+                public String getChCTeRef() {
+                    return chCTeRef;
+                }
+
+                /**
+                 * Define o valor da propriedade chCTeRef.
+                 * 
+                 * @param value
+                 *     allowed object is
+                 *     {@link String }
+                 *     
+                 */
+                public void setChCTeRef(String value) {
+                    this.chCTeRef = value;
+                }
+
+            }
+
 
             /**
              * <p>Classe Java de anonymous complex type.
@@ -5845,7 +6052,6 @@ public class TCTeSimp {
          *             &lt;/complexContent>
          *           &lt;/complexType>
          *         &lt;/element>
-         *         &lt;element name="IBSCBS" type="{http://www.portalfiscal.inf.br/cte}TTribCTe" minOccurs="0"/>
          *       &lt;/sequence>
          *     &lt;/restriction>
          *   &lt;/complexContent>
@@ -5859,8 +6065,7 @@ public class TCTeSimp {
             "icms",
             "vTotTrib",
             "infAdFisco",
-            "icmsufFim",
-            "ibscbs"
+            "icmsufFim"
         })
         public static class Imp {
 
@@ -5870,8 +6075,6 @@ public class TCTeSimp {
             protected String infAdFisco;
             @XmlElement(name = "ICMSUFFim")
             protected TCTeSimp.InfCte.Imp.ICMSUFFim icmsufFim;
-            @XmlElement(name = "IBSCBS")
-            protected TTribCTe ibscbs;
 
             /**
              * Obtém o valor da propriedade icms.
@@ -5967,30 +6170,6 @@ public class TCTeSimp {
              */
             public void setICMSUFFim(TCTeSimp.InfCte.Imp.ICMSUFFim value) {
                 this.icmsufFim = value;
-            }
-
-            /**
-             * Obtém o valor da propriedade ibscbs.
-             * 
-             * @return
-             *     possible object is
-             *     {@link TTribCTe }
-             *     
-             */
-            public TTribCTe getIBSCBS() {
-                return ibscbs;
-            }
-
-            /**
-             * Define o valor da propriedade ibscbs.
-             * 
-             * @param value
-             *     allowed object is
-             *     {@link TTribCTe }
-             *     
-             */
-            public void setIBSCBS(TTribCTe value) {
-                this.ibscbs = value;
             }
 
 
@@ -7429,7 +7608,9 @@ public class TCTeSimp {
          *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
          *       &lt;sequence>
          *         &lt;element name="vTPrest" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+         *         &lt;element name="vTPrestLiq" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
          *         &lt;element name="vTRec" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+         *         &lt;element name="IBSCBSTot" type="{http://www.portalfiscal.inf.br/cte}TIBSCBSTot" minOccurs="0"/>
          *         &lt;element name="vTotDFe" type="{http://www.portalfiscal.inf.br/cte}TDec_1302" minOccurs="0"/>
          *       &lt;/sequence>
          *     &lt;/restriction>
@@ -7442,15 +7623,21 @@ public class TCTeSimp {
         @XmlAccessorType(XmlAccessType.FIELD)
         @XmlType(name = "", propOrder = {
             "vtPrest",
+            "vtPrestLiq",
             "vtRec",
+            "ibscbsTot",
             "vTotDFe"
         })
         public static class Total {
 
             @XmlElement(name = "vTPrest", required = true)
             protected String vtPrest;
+            @XmlElement(name = "vTPrestLiq")
+            protected String vtPrestLiq;
             @XmlElement(name = "vTRec", required = true)
             protected String vtRec;
+            @XmlElement(name = "IBSCBSTot")
+            protected TIBSCBSTot ibscbsTot;
             protected String vTotDFe;
 
             /**
@@ -7478,6 +7665,30 @@ public class TCTeSimp {
             }
 
             /**
+             * Obtém o valor da propriedade vtPrestLiq.
+             * 
+             * @return
+             *     possible object is
+             *     {@link String }
+             *     
+             */
+            public String getVTPrestLiq() {
+                return vtPrestLiq;
+            }
+
+            /**
+             * Define o valor da propriedade vtPrestLiq.
+             * 
+             * @param value
+             *     allowed object is
+             *     {@link String }
+             *     
+             */
+            public void setVTPrestLiq(String value) {
+                this.vtPrestLiq = value;
+            }
+
+            /**
              * Obtém o valor da propriedade vtRec.
              * 
              * @return
@@ -7499,6 +7710,30 @@ public class TCTeSimp {
              */
             public void setVTRec(String value) {
                 this.vtRec = value;
+            }
+
+            /**
+             * Obtém o valor da propriedade ibscbsTot.
+             * 
+             * @return
+             *     possible object is
+             *     {@link TIBSCBSTot }
+             *     
+             */
+            public TIBSCBSTot getIBSCBSTot() {
+                return ibscbsTot;
+            }
+
+            /**
+             * Define o valor da propriedade ibscbsTot.
+             * 
+             * @param value
+             *     allowed object is
+             *     {@link TIBSCBSTot }
+             *     
+             */
+            public void setIBSCBSTot(TIBSCBSTot value) {
+                this.ibscbsTot = value;
             }
 
             /**

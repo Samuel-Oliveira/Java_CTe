@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.03.21 às 07:12:02 PM BRT 
+// Gerado em: 2026.11.28 às 11:19:49 AM BRT 
 //
 
 
@@ -77,6 +77,18 @@ import javax.xml.bind.annotation.XmlType;
  *             &lt;/complexContent>
  *           &lt;/complexType>
  *         &lt;/element>
+ *         &lt;element name="gTribSN" minOccurs="0">
+ *           &lt;complexType>
+ *             &lt;complexContent>
+ *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *                 &lt;sequence>
+ *                   &lt;element name="vIBSSN" type="{http://www.portalfiscal.inf.br/cte}TDec1302RTC"/>
+ *                   &lt;element name="vCBSSN" type="{http://www.portalfiscal.inf.br/cte}TDec1302RTC"/>
+ *                 &lt;/sequence>
+ *               &lt;/restriction>
+ *             &lt;/complexContent>
+ *           &lt;/complexType>
+ *         &lt;/element>
  *         &lt;element name="gEstornoCred" minOccurs="0">
  *           &lt;complexType>
  *             &lt;complexContent>
@@ -102,6 +114,7 @@ import javax.xml.bind.annotation.XmlType;
     "vbcibscbs",
     "gibs",
     "gcbs",
+    "gTribSN",
     "gEstornoCred"
 })
 public class TIBSCBSTot {
@@ -112,6 +125,7 @@ public class TIBSCBSTot {
     protected TIBSCBSTot.GIBS gibs;
     @XmlElement(name = "gCBS", required = true)
     protected TIBSCBSTot.GCBS gcbs;
+    protected TIBSCBSTot.GTribSN gTribSN;
     protected TIBSCBSTot.GEstornoCred gEstornoCred;
 
     /**
@@ -184,6 +198,30 @@ public class TIBSCBSTot {
      */
     public void setGCBS(TIBSCBSTot.GCBS value) {
         this.gcbs = value;
+    }
+
+    /**
+     * Obtém o valor da propriedade gTribSN.
+     * 
+     * @return
+     *     possible object is
+     *     {@link TIBSCBSTot.GTribSN }
+     *     
+     */
+    public TIBSCBSTot.GTribSN getGTribSN() {
+        return gTribSN;
+    }
+
+    /**
+     * Define o valor da propriedade gTribSN.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link TIBSCBSTot.GTribSN }
+     *     
+     */
+    public void setGTribSN(TIBSCBSTot.GTribSN value) {
+        this.gTribSN = value;
     }
 
     /**
@@ -757,6 +795,89 @@ public class TIBSCBSTot {
                 this.vibsuf = value;
             }
 
+        }
+
+    }
+
+
+    /**
+     * <p>Classe Java de anonymous complex type.
+     * 
+     * <p>O seguinte fragmento do esquema especifica o conteúdo esperado contido dentro desta classe.
+     * 
+     * <pre>
+     * &lt;complexType>
+     *   &lt;complexContent>
+     *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *       &lt;sequence>
+     *         &lt;element name="vIBSSN" type="{http://www.portalfiscal.inf.br/cte}TDec1302RTC"/>
+     *         &lt;element name="vCBSSN" type="{http://www.portalfiscal.inf.br/cte}TDec1302RTC"/>
+     *       &lt;/sequence>
+     *     &lt;/restriction>
+     *   &lt;/complexContent>
+     * &lt;/complexType>
+     * </pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "vibssn",
+        "vcbssn"
+    })
+    public static class GTribSN {
+
+        @XmlElement(name = "vIBSSN", required = true)
+        protected String vibssn;
+        @XmlElement(name = "vCBSSN", required = true)
+        protected String vcbssn;
+
+        /**
+         * Obtém o valor da propriedade vibssn.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getVIBSSN() {
+            return vibssn;
+        }
+
+        /**
+         * Define o valor da propriedade vibssn.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setVIBSSN(String value) {
+            this.vibssn = value;
+        }
+
+        /**
+         * Obtém o valor da propriedade vcbssn.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getVCBSSN() {
+            return vcbssn;
+        }
+
+        /**
+         * Define o valor da propriedade vcbssn.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setVCBSSN(String value) {
+            this.vcbssn = value;
         }
 
     }
