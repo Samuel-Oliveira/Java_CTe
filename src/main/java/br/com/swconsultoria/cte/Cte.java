@@ -179,7 +179,9 @@ public class Cte {
      * @param valida
      * @return
      * @throws CteException
+     * @deprecated a SEFAZ deixou de aceitar o evento EPEC (NT 2026.004, rejeição 629).
      */
+    @Deprecated
     public static TRetEvento epecCte(ConfiguracoesCte configuracoesCte,TEvento evento, boolean valida) throws CteException {
 
         return Epec.eventoEpec(ConfiguracoesUtil.iniciaConfiguracoes(configuracoesCte), evento, valida);

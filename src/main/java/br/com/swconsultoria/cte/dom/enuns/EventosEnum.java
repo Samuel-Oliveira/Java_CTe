@@ -8,7 +8,13 @@ public enum EventosEnum {
 
     CANCELAMENTO("110111"),
     CCE("110110"),
-    EPEC("110140"),
+    /**
+     * EPEC (110113). Até a 4.00.16 o código era 110140, que é o EPEC da NF-e.
+     *
+     * @deprecated a SEFAZ deixou de aceitar o evento EPEC (NT 2026.004, rejeição 629).
+     */
+    @Deprecated
+    EPEC("110113"),
     /** Apropriação de Crédito Presumido, enviado pelo tomador (NT 2026.004). */
     APROPRIACAO_CREDITO_PRESUMIDO("211110"),
     /** Tributação do Simples Nacional, gerado pela Administração Tributária (NT 2026.005). */

@@ -247,9 +247,14 @@ public class DacteDTO {
         return "4".equals(ide.get("tpEmis"));
     }
 
+    /** Emissão em Contingência Offline (tpEmis = 2, NT 2026.004). */
+    public boolean isContingenciaOffline() {
+        return "2".equals(ide.get("tpEmis"));
+    }
+
     /**
      * Texto da marca d'água, na ordem de prioridade: cancelado; homologação; contingência FS-DA; produção sem
-     * protocolo (pré-visualização, exceto nas contingências FS-DA e EPEC, impressas antes da autorização).
+     * protocolo (pré-visualização, exceto nas contingências FS-DA, EPEC e Offline, impressas antes da autorização).
      * Null quando o DACTE sai sem marca.
      */
     public String getMarcaDagua() {
@@ -262,7 +267,7 @@ public class DacteDTO {
         if (isContingenciaFsda()) {
             return "DACTE EM CONTINGÊNCIA - IMPRESSO EM DECORRÊNCIA DE PROBLEMAS TÉCNICOS";
         }
-        if (prot.get("nProt") == null && !isContingenciaEpec()) {
+        if (prot.get("nProt") == null && !isContingenciaEpec() && !isContingenciaOffline()) {
             return "SEM VALOR FISCAL";
         }
         return null;
