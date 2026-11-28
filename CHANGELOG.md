@@ -1,5 +1,14 @@
 # Notas de versão
 
+## Próxima versão
+
+### Correções
+
+- `EventosEnum.EPEC` tinha o código `110140`, que é o EPEC da NF-e; agora é `110113`, o do CT-e. `EventosEnum.EPEC` e `Cte.epecCte` ficam `@Deprecated`, porque a SEFAZ deixou de aceitar o evento EPEC (NT 2026.004, rejeição 629).
+- DACTE de CT-e em Contingência Offline (`tpEmis=2`) sem protocolo não sai mais com a marca "SEM VALOR FISCAL": como no EPEC, ele é impresso antes da autorização. Novo `DacteDTO.isContingenciaOffline()`.
+- QR Code do CT-e: o parâmetro `sign` passa a ir também no EPEC (`tpEmis=4`), e não só na Contingência Offline (`tpEmis=2`), como pedem as regras G215/G217 da NT 2026.004.
+- Eventos com `valida=true`: além do envelope (`eventoCTe_v4.00.xsd`, que aceita qualquer conteúdo em `detEvento`), o conteúdo do `detEvento` passa a ser validado no XSD do próprio evento (`evCancCTe`, `evCCeCTe`, `evApropriaCredPres`...). A pasta de schemas precisa ter o XSD do evento enviado; senão, a validação lança `CteException` ("Schema Cte não Localizado").
+
 ## v4.00.16 - 28/11/2026
 
 ### Schemas PL_CTe_400 NT 2026.005 RTC SN v1.00 (republicado em 11/11/2026)
