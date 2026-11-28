@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.09.26 às 07:36:19 PM BRT 
+// Gerado em: 2026.11.28 às 11:19:49 AM BRT 
 //
 
 
@@ -64,6 +64,14 @@ public class ObjectFactory {
      */
     public EvIECTe createEvIECTe() {
         return new EvIECTe();
+    }
+
+    /**
+     * Create an instance of {@link EvApropriaCredPres }
+     * 
+     */
+    public EvApropriaCredPres createEvApropriaCredPres() {
+        return new EvApropriaCredPres();
     }
 
     /**
@@ -136,6 +144,14 @@ public class ObjectFactory {
      */
     public TIBSCBSTot.GIBS createTIBSCBSTotGIBS() {
         return new TIBSCBSTot.GIBS();
+    }
+
+    /**
+     * Create an instance of {@link TTribSN }
+     * 
+     */
+    public TTribSN createTTribSN() {
+        return new TTribSN();
     }
 
     /**
@@ -251,6 +267,30 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link EvTributacaoSN }
+     * 
+     */
+    public EvTributacaoSN createEvTributacaoSN() {
+        return new EvTributacaoSN();
+    }
+
+    /**
+     * Create an instance of {@link TTribItemSN }
+     * 
+     */
+    public TTribItemSN createTTribItemSN() {
+        return new TTribItemSN();
+    }
+
+    /**
+     * Create an instance of {@link TTotalSN }
+     * 
+     */
+    public TTotalSN createTTotalSN() {
+        return new TTotalSN();
+    }
+
+    /**
      * Create an instance of {@link EvIECTe.InfEntrega }
      * 
      */
@@ -283,6 +323,14 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link EvCancTribSN }
+     * 
+     */
+    public EvCancTribSN createEvCancTribSN() {
+        return new EvCancTribSN();
+    }
+
+    /**
      * Create an instance of {@link EvCancPrestDesacordo }
      * 
      */
@@ -296,6 +344,22 @@ public class ObjectFactory {
      */
     public EvRegMultimodal createEvRegMultimodal() {
         return new EvRegMultimodal();
+    }
+
+    /**
+     * Create an instance of {@link EvApropriaCredPres.GIBSCredPres }
+     * 
+     */
+    public EvApropriaCredPres.GIBSCredPres createEvApropriaCredPresGIBSCredPres() {
+        return new EvApropriaCredPres.GIBSCredPres();
+    }
+
+    /**
+     * Create an instance of {@link EvApropriaCredPres.GCBSCredPres }
+     * 
+     */
+    public EvApropriaCredPres.GCBSCredPres createEvApropriaCredPresGCBSCredPres() {
+        return new EvApropriaCredPres.GCBSCredPres();
     }
 
     /**
@@ -368,14 +432,6 @@ public class ObjectFactory {
      */
     public TALCZFMCBSNFe createTALCZFMCBSNFe() {
         return new TALCZFMCBSNFe();
-    }
-
-    /**
-     * Create an instance of {@link TTribItemSN }
-     * 
-     */
-    public TTribItemSN createTTribItemSN() {
-        return new TTribItemSN();
     }
 
     /**
@@ -488,14 +544,6 @@ public class ObjectFactory {
      */
     public TTribNFGas createTTribNFGas() {
         return new TTribNFGas();
-    }
-
-    /**
-     * Create an instance of {@link TTotalSN }
-     * 
-     */
-    public TTotalSN createTTotalSN() {
-        return new TTotalSN();
     }
 
     /**
@@ -691,6 +739,14 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link TIBSCBSTot.GTribSN }
+     * 
+     */
+    public TIBSCBSTot.GTribSN createTIBSCBSTotGTribSN() {
+        return new TIBSCBSTot.GTribSN();
+    }
+
+    /**
      * Create an instance of {@link TIBSCBSTot.GEstornoCred }
      * 
      */
@@ -712,6 +768,22 @@ public class ObjectFactory {
      */
     public TIBSCBSTot.GIBS.GIBSMun createTIBSCBSTotGIBSGIBSMun() {
         return new TIBSCBSTot.GIBS.GIBSMun();
+    }
+
+    /**
+     * Create an instance of {@link TTribSN.GIBSSN }
+     * 
+     */
+    public TTribSN.GIBSSN createTTribSNGIBSSN() {
+        return new TTribSN.GIBSSN();
+    }
+
+    /**
+     * Create an instance of {@link TTribSN.GCBSSN }
+     * 
+     */
+    public TTribSN.GCBSSN createTTribSNGCBSSN() {
+        return new TTribSN.GCBSSN();
     }
 
     /**
