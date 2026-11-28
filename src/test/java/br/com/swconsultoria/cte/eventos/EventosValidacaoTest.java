@@ -1,10 +1,15 @@
 package br.com.swconsultoria.cte.eventos;
 
 import br.com.swconsultoria.cte.dom.ConfiguracoesCte;
+import br.com.swconsultoria.cte.dom.Evento;
+import br.com.swconsultoria.cte.dom.enuns.AmbienteEnum;
+import br.com.swconsultoria.cte.dom.enuns.EstadosEnum;
 import br.com.swconsultoria.cte.dom.enuns.EventosEnum;
 import br.com.swconsultoria.cte.dom.enuns.ServicosEnum;
 import br.com.swconsultoria.cte.exception.CteException;
 import br.com.swconsultoria.cte.exception.CteValidacaoException;
+import br.com.swconsultoria.cte.util.CancelamentoUtil;
+import br.com.swconsultoria.cte.util.XmlCteUtil;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -63,6 +68,29 @@ class EventosValidacaoTest {
         CteValidacaoException erro = assertThrows(CteValidacaoException.class, () ->
                 Eventos.validaDetalheEvento(config(), evento(semCCredPres), ServicosEnum.APROPRIACAO_CREDITO_PRESUMIDO));
         assertTrue(erro.getMessage().contains("cCredPres"), erro.getMessage());
+    }
+
+    @Test
+    @DisplayName("cancelamento montado pela biblioteca passa no evCancCTe_v4.00.xsd; sem nProt, é recusado")
+    void cancelamentoMontadoPelaBiblioteca() throws Exception {
+        ConfiguracoesCte config = config();
+        config.setEstado(EstadosEnum.GO);
+        config.setAmbiente(AmbienteEnum.HOMOLOGACAO);
+        Evento evento = new Evento();
+        evento.setChave(CHAVE);
+        evento.setCnpj("12345678000195");
+        evento.setProtocolo("152260000000001");
+        evento.setMotivo("Teste de cancelamento do CT-e");
+
+        // mesma serialização do Cancelar.eventoCancelamento
+        String xml = XmlCteUtil.objectToXml(CancelamentoUtil.montaCancelamento(evento, config))
+                .replace(" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\"", "");
+        assertDoesNotThrow(() -> Eventos.validaDetalheEvento(config, xml, ServicosEnum.CANCELAMENTO));
+
+        String semProtocolo = xml.replace("<nProt>152260000000001</nProt>", "");
+        assertNotEquals(xml, semProtocolo);
+        assertThrows(CteValidacaoException.class,
+                () -> Eventos.validaDetalheEvento(config, semProtocolo, ServicosEnum.CANCELAMENTO));
     }
 
     @Test
