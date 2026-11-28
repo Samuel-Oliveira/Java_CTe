@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.03.21 às 07:12:45 PM BRT 
+// Gerado em: 2026.11.28 às 11:19:48 AM BRT 
 //
 
 
@@ -71,6 +71,7 @@ import javax.xml.bind.annotation.XmlType;
  *                         &lt;restriction base="{http://www.portalfiscal.inf.br/cte}TString">
  *                           &lt;whiteSpace value="preserve"/>
  *                           &lt;maxLength value="10"/>
+ *                           &lt;pattern value="[!-ÿ]{8}|[!-ÿ]{10}"/>
  *                         &lt;/restriction>
  *                       &lt;/simpleType>
  *                     &lt;/element>
@@ -102,6 +103,7 @@ import javax.xml.bind.annotation.XmlType;
  *                         &lt;restriction base="{http://www.portalfiscal.inf.br/cte}TString">
  *                           &lt;whiteSpace value="preserve"/>
  *                           &lt;maxLength value="10"/>
+ *                           &lt;pattern value="[!-ÿ]{8}|[!-ÿ]{10}"/>
  *                         &lt;/restriction>
  *                       &lt;/simpleType>
  *                     &lt;/element>
@@ -136,6 +138,7 @@ import javax.xml.bind.annotation.XmlType;
  *                         &lt;restriction base="{http://www.portalfiscal.inf.br/cte}TString">
  *                           &lt;whiteSpace value="preserve"/>
  *                           &lt;maxLength value="10"/>
+ *                           &lt;pattern value="[!-ÿ]{8}|[!-ÿ]{10}"/>
  *                         &lt;/restriction>
  *                       &lt;/simpleType>
  *                     &lt;/element>
@@ -169,6 +172,7 @@ import javax.xml.bind.annotation.XmlType;
  *                         &lt;restriction base="{http://www.portalfiscal.inf.br/cte}TString">
  *                           &lt;whiteSpace value="preserve"/>
  *                           &lt;maxLength value="10"/>
+ *                           &lt;pattern value="[!-ÿ]{8}|[!-ÿ]{10}"/>
  *                         &lt;/restriction>
  *                       &lt;/simpleType>
  *                     &lt;/element>
@@ -204,6 +208,17 @@ import javax.xml.bind.annotation.XmlType;
  *             &lt;/complexContent>
  *           &lt;/complexType>
  *         &lt;/element>
+ *         &lt;element name="gICMSPrevistoPagtoAntecip">
+ *           &lt;complexType>
+ *             &lt;complexContent>
+ *               &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *                 &lt;sequence>
+ *                   &lt;element name="vICMSPrevisto" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+ *                 &lt;/sequence>
+ *               &lt;/restriction>
+ *             &lt;/complexContent>
+ *           &lt;/complexType>
+ *         &lt;/element>
  *       &lt;/choice>
  *     &lt;/restriction>
  *   &lt;/complexContent>
@@ -219,7 +234,8 @@ import javax.xml.bind.annotation.XmlType;
     "icms45",
     "icms90",
     "icmsOutraUF",
-    "icmssn"
+    "icmssn",
+    "gicmsPrevistoPagtoAntecip"
 })
 public class TImpOS {
 
@@ -235,6 +251,8 @@ public class TImpOS {
     protected TImpOS.ICMSOutraUF icmsOutraUF;
     @XmlElement(name = "ICMSSN")
     protected TImpOS.ICMSSN icmssn;
+    @XmlElement(name = "gICMSPrevistoPagtoAntecip")
+    protected TImpOS.GICMSPrevistoPagtoAntecip gicmsPrevistoPagtoAntecip;
 
     /**
      * Obtém o valor da propriedade icms00.
@@ -378,6 +396,85 @@ public class TImpOS {
      */
     public void setICMSSN(TImpOS.ICMSSN value) {
         this.icmssn = value;
+    }
+
+    /**
+     * Obtém o valor da propriedade gicmsPrevistoPagtoAntecip.
+     * 
+     * @return
+     *     possible object is
+     *     {@link TImpOS.GICMSPrevistoPagtoAntecip }
+     *     
+     */
+    public TImpOS.GICMSPrevistoPagtoAntecip getGICMSPrevistoPagtoAntecip() {
+        return gicmsPrevistoPagtoAntecip;
+    }
+
+    /**
+     * Define o valor da propriedade gicmsPrevistoPagtoAntecip.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link TImpOS.GICMSPrevistoPagtoAntecip }
+     *     
+     */
+    public void setGICMSPrevistoPagtoAntecip(TImpOS.GICMSPrevistoPagtoAntecip value) {
+        this.gicmsPrevistoPagtoAntecip = value;
+    }
+
+
+    /**
+     * <p>Classe Java de anonymous complex type.
+     * 
+     * <p>O seguinte fragmento do esquema especifica o conteúdo esperado contido dentro desta classe.
+     * 
+     * <pre>
+     * &lt;complexType>
+     *   &lt;complexContent>
+     *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+     *       &lt;sequence>
+     *         &lt;element name="vICMSPrevisto" type="{http://www.portalfiscal.inf.br/cte}TDec_1302"/>
+     *       &lt;/sequence>
+     *     &lt;/restriction>
+     *   &lt;/complexContent>
+     * &lt;/complexType>
+     * </pre>
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = "", propOrder = {
+        "vicmsPrevisto"
+    })
+    public static class GICMSPrevistoPagtoAntecip {
+
+        @XmlElement(name = "vICMSPrevisto", required = true)
+        protected String vicmsPrevisto;
+
+        /**
+         * Obtém o valor da propriedade vicmsPrevisto.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getVICMSPrevisto() {
+            return vicmsPrevisto;
+        }
+
+        /**
+         * Define o valor da propriedade vicmsPrevisto.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setVICMSPrevisto(String value) {
+            this.vicmsPrevisto = value;
+        }
+
     }
 
 
@@ -556,6 +653,7 @@ public class TImpOS {
      *               &lt;restriction base="{http://www.portalfiscal.inf.br/cte}TString">
      *                 &lt;whiteSpace value="preserve"/>
      *                 &lt;maxLength value="10"/>
+     *                 &lt;pattern value="[!-ÿ]{8}|[!-ÿ]{10}"/>
      *               &lt;/restriction>
      *             &lt;/simpleType>
      *           &lt;/element>
@@ -792,6 +890,7 @@ public class TImpOS {
      *               &lt;restriction base="{http://www.portalfiscal.inf.br/cte}TString">
      *                 &lt;whiteSpace value="preserve"/>
      *                 &lt;maxLength value="10"/>
+     *                 &lt;pattern value="[!-ÿ]{8}|[!-ÿ]{10}"/>
      *               &lt;/restriction>
      *             &lt;/simpleType>
      *           &lt;/element>
@@ -923,6 +1022,7 @@ public class TImpOS {
      *               &lt;restriction base="{http://www.portalfiscal.inf.br/cte}TString">
      *                 &lt;whiteSpace value="preserve"/>
      *                 &lt;maxLength value="10"/>
+     *                 &lt;pattern value="[!-ÿ]{8}|[!-ÿ]{10}"/>
      *               &lt;/restriction>
      *             &lt;/simpleType>
      *           &lt;/element>
@@ -1186,6 +1286,7 @@ public class TImpOS {
      *               &lt;restriction base="{http://www.portalfiscal.inf.br/cte}TString">
      *                 &lt;whiteSpace value="preserve"/>
      *                 &lt;maxLength value="10"/>
+     *                 &lt;pattern value="[!-ÿ]{8}|[!-ÿ]{10}"/>
      *               &lt;/restriction>
      *             &lt;/simpleType>
      *           &lt;/element>

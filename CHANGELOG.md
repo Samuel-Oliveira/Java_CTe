@@ -1,5 +1,64 @@
 # Notas de versão
 
+## v4.00.16 - 28/11/2026
+
+### Schemas PL_CTe_400 NT 2026.005 RTC SN v1.00 (republicado em 11/11/2026)
+
+A pasta `schemas/` passa do pacote da NT 2026.002 RTC v1.01 para o da NT 2026.005 RTC SN v1.00, que já traz tudo o que a NT 2026.004 RTC v1.01 trouxe. Mudaram `cteTiposBasico_v4.00.xsd` e `DFeTiposBasicos_v1.00.xsd`, e entraram `evApropriaCredPres_v4.00.xsd`, `evTributacaoSN_v1.00.xsd` e `evCancTributacaoSN_v1.00.xsd`. O `schemas.zip` foi regerado.
+
+#### ⚠️ Breaking Change: IBS/CBS do CT-e Simplificado por item
+
+A NT 2026.004 tirou o grupo `IBSCBS` do `imp` do CT-e Simplificado e o levou para cada item (`det`), para que cada prestação tenha a própria tributação e o CT-e Simplificado volte a aceitar destinos diferentes (a regra G101a, rejeição 370, foi revogada). Os totais vão para o novo `total/IBSCBSTot`.
+
+| Classe | Antes | Depois |
+|---|---|---|
+| `TCTeSimp.InfCte.Imp` | `getIBSCBS()` / `setIBSCBS(TTribCTe)` | removido |
+| `TCTeSimp.InfCte.Det` | | `getIBSCBS()` / `setIBSCBS(TTribCTe)` |
+| `TCTeSimp.InfCte.Total` | | `getIBSCBSTot()` / `setIBSCBSTot(TIBSCBSTot)` |
+
+```java
+// ANTES
+imp.setIBSCBS(tribCTe);
+
+// DEPOIS: um grupo por item e o total no grupo total
+det.setIBSCBS(tribCTeDoItem);
+total.setIBSCBSTot(ibsCbsUtil.preencheTotaisIbsCbs());
+```
+
+#### NT 2026.004 RTC v1.01 (Valor Líquido)
+
+- Valor líquido da prestação, sem tributos: `vTPrestLiq` em `vPrest` do CT-e e do CT-e OS; `vPrestLiq` em cada `det` e `vTPrestLiq` no `total` do CT-e Simplificado.
+- Grupo `gICMSPrevistoPagtoAntecip` (`vICMSPrevisto`) no ICMS de `TImp` e `TImpOS`, para o pagamento antecipado e a compra governamental com fornecimento posterior (homologação em 01/02/2027, produção em 01/03/2027).
+- Grupo `gMultaJuros` (`chCTeRef`) no `ide` do CT-e, do CT-e OS e do CT-e Simplificado, para o CT-e de multa e juros de um CT-e anterior.
+- `tpEmis` aceita `2` (Contingência Offline) no CT-e, no CT-e OS e no CT-e Simplificado, e deixa de aceitar `5` (FS-DA) no CT-e e no CT-e OS. O evento EPEC deixa de ser aceito pela SEFAZ (o CT-e com `tpEmis=4` ainda é recepcionado); o `Cte.epecCte` continua na biblioteca, mas a SEFAZ vai rejeitá-lo com 629. O DACTE de CT-e com `tpEmis=5` continua sendo impresso.
+- `cBenef` dos grupos de ICMS de `TImp` e `TImpOS` ganhou o padrão `[!-ÿ]{8}|[!-ÿ]{10}` (8 ou 10 caracteres).
+- Regra do `vTotDFe` (rejeição 365), só de validação, sem mudança de leiaute: em 2026 o `vTotDFe` repete o `vTPrest`; a partir de 2027 soma o IBS e a CBS, que é o que `IbsCbsUtil.calculaVTPrestTot` devolve.
+- Novo evento de Apropriação de Crédito Presumido (211110), do tomador de serviço prestado por TAC (NFF ou PAA) ou MEI, autorizado só na SVRS: classe `EvApropriaCredPres`, `Cte.apropriacaoCreditoPresumido(config, evento, valida)`, `ServicosEnum.APROPRIACAO_CREDITO_PRESUMIDO` (o `WebServiceCteUtil` manda sempre para a SVRS, inclusive em contingência SVC) e `EventosEnum.APROPRIACAO_CREDITO_PRESUMIDO`.
+
+#### NT 2026.005 RTC SN v1.00 (Simples Nacional)
+
+- `tpRegimeIBSCBS` (tipo `TRegimeIBSCBS`, valores 1 a 4) no `emit` do CT-e, do CT-e OS e do CT-e Simplificado.
+- Grupo `gTribSN` (classe nova `TTribSN`, com `gIBSSN` e `gCBSSN`) em `TTribCTe`, `TTribBPe`, `TTribNFAg` e `TTribNFCom`, e `gTribSN` (`vIBSSN`, `vCBSSN`) em `TIBSCBSTot`.
+- Eventos de Tributação do Simples Nacional (412140) e de Cancelamento da Tributação do SN (412141): classes `EvTributacaoSN` e `EvCancTribSN` e códigos `EventosEnum.TRIBUTACAO_SN` e `CANCELAMENTO_TRIBUTACAO_SN`. São gerados pela Administração Tributária, não pelo contribuinte, por isso não há método de envio.
+- O `IbsCbsUtil` ainda não monta o `gTribSN` nem o total do SN; quem emite pelo Simples Nacional preenche esses grupos à mão.
+
+#### Testes
+
+- Novo `util/SchemasCteTest`: compila todo XSD da pasta `schemas/`, valida os eventos 211110 e 412141 gerados pelo JAXB contra os XSD e confere a nova estrutura do CT-e Simplificado.
+- `WebServiceCteUtilTest`: o evento 211110 vai para a SVRS em toda UF e ambiente, inclusive em contingência SVC.
+
+### Impressão do DACTE (Thymeleaf)
+
+- Novo pacote `br.com.swconsultoria.cte.impressao` com o DACTE do CT-e modelo 57 em A4: template Thymeleaf, HTML e PDF pelo openhtmltopdf. API em `ImpressaoDacteUtil`: `impressaoPadraoCTe(xml)`, `gerarHtml`, `impressaoHtml`, `impressaoPdfByte`, `impressaoPdfArquivo` e `impressaoDireta` (impressora padrão ou `PrintService`). Uso e personalização no `README.md`.
+- Substitui o DACTE Jasper da biblioteca Java_Danfe, descontinuada, e imprime tudo o que ele imprimia. Corrige o que o Jasper fazia errado: expedidor sem recebedor (ou o contrário) não saía; a NF em papel saía com a série no lugar do número; a marca/modelo dos veículos novos repetia a cor; o percentual de redução da base do ICMS saía sempre 0,00; as quantidades da carga (`infQ`) ficavam em branco; o protocolo não saía em homologação; `ObsCont` sem `xObs` não saía.
+- Acrescenta o quadro do IBS e da CBS (quando o XML traz o grupo `IBSCBS`), DC-e como documento originário, as chaves do CT-e complementado, o `infAdFisco`, a quebra de página com o cabeçalho e a lista de documentos repetidos, e o canhoto opcional (`setExibirCanhoto`).
+- QR Code com a zona de silêncio dentro da imagem de 32 mm, sem sobra de arredondamento: 4 módulos no mínimo, como pede a ISO/IEC 18004, e, no QR de contingência (com a assinatura), o bastante para a margem somar 10% do lado, a margem segura do MOC. `ImagemDacteUtil.qrCode` devolve uma imagem com pelo menos o `tamanho` pedido (múltiplo exato dos módulos) e lança `DacteException` para tamanho negativo.
+- CNPJ alfanumérico no DACTE: o CNPJ sai com a máscara de CNPJ (`12.ABC.345/0001-95`), e não mais com a de CPF, e a chave de acesso mantém as letras (antes elas eram descartadas e a chave saía com menos de 44 caracteres).
+- Código de barras da chave (Code-128C) e QR Code do `infCTeSupl` pelo zxing; logo padrão em `/img/cte.png` (`ImpressaoDacteUtil.PATH_LOGO_CTE`).
+- Novas dependências em escopo `compile`, que chegam por transitividade: `thymeleaf` 3.1.2.RELEASE, `openhtmltopdf-pdfbox` 1.0.10 e `zxing` `core`/`javase` 3.2.1 (sem o `jcommander`). Quem não imprime pode excluí-las no próprio `pom.xml`. Com elas vem o `slf4j-api` 2.0.7 do Thymeleaf: projeto com binding SLF4J 1.7 deve fixar a 1.7.
+- Nova exceção unchecked `DacteException` para todos os erros da impressão.
+- Não cobertos pelo leiaute padrão: CT-e OS, CT-e Simplificado e GTV-e (só com template próprio), o quadro específico dos modais que não são o rodoviário e o DACTE em paisagem.
+
 ## v4.00.15
 
 ### ⚠️ Breaking Change — Atualização dos tipos da Reforma Tributária (DFeTiposBasicos)
