@@ -163,6 +163,58 @@ class IbsCbsUtilTest {
                 new IbsCbsUtil("json inválido", DocumentoCteEnum.CTE));
     }
 
+    // ─── Estado entre chamadas (mesma instância para várias prestações) ──────
+    // Mesmo bug da issue #349 do Java_NFe: filtraCClasstrib só preenchia os campos dentro do ifPresent,
+    // então a partir da 2ª chamada um cClassTrib inválido ou a falta da tributação regular passavam na validação
+    // com os dados da chamada anterior.
+
+    /** CST 550 com tributação regular obrigatória e CST 000 para servir de tributação regular, ambos habilitados para CTe. */
+    private static final String JSON_TRIB_REGULAR = "[{" +
+            "\"CST\":\"550\"," +
+            "\"IndIBSCBS\":true,\"IndRedAliq\":false,\"IndDif\":false,\"IndTransfCred\":false," +
+            "\"classificacoesTributarias\":[{\"cClassTrib\":\"550001\",\"IndTribRegular\":true," +
+            "\"IndCTe\":true,\"IndCTeOS\":true,\"pRedIBS\":null,\"pRedCBS\":null}]" +
+            "},{" +
+            "\"CST\":\"000\"," +
+            "\"IndIBSCBS\":true,\"IndRedAliq\":false,\"IndDif\":false,\"IndTransfCred\":false," +
+            "\"classificacoesTributarias\":[{\"cClassTrib\":\"000001\",\"IndTribRegular\":false," +
+            "\"IndCTe\":true,\"IndCTeOS\":true,\"pRedIBS\":null,\"pRedCBS\":null}]" +
+            "}]";
+
+    @Test
+    @DisplayName("CClassTrib inexistente depois de uma prestação válida lança CteException")
+    void classTribInexistenteAposPrestacaoValida() throws CteException {
+        IbsCbsUtil util = new IbsCbsUtil(jsonIbsCbs, DocumentoCteEnum.CTE);
+        util.montaImposto("000001", new BigDecimal("1000.00"));
+
+        CteException e = assertThrows(CteException.class,
+                () -> util.montaImposto("INVALIDO", new BigDecimal("1000.00")));
+        assertEquals("CClassTrib inválido ou não encontrado: INVALIDO", e.getMessage());
+    }
+
+    @Test
+    @DisplayName("CClassTrib vazio depois de uma prestação válida lança CteException")
+    void classTribVazioAposPrestacaoValida() throws CteException {
+        IbsCbsUtil util = new IbsCbsUtil(jsonIbsCbs, DocumentoCteEnum.CTE);
+        util.montaImposto("000001", new BigDecimal("1000.00"));
+
+        CteException e = assertThrows(CteException.class,
+                () -> util.montaImposto("", new BigDecimal("1000.00")));
+        assertEquals("CClassTrib inválido ou não encontrado: ", e.getMessage());
+    }
+
+    @Test
+    @DisplayName("Tributação regular não é reaproveitada da prestação anterior")
+    void tribRegularNaoHerdadaDaPrestacaoAnterior() throws CteException {
+        IbsCbsUtil util = new IbsCbsUtil(JSON_TRIB_REGULAR, DocumentoCteEnum.CTE);
+        TTribCTe primeira = util.montaImposto("550001", new BigDecimal("1000.00"), "000001");
+        assertEquals("000001", primeira.getGIBSCBS().getGTribRegular().getCClassTribReg());
+
+        CteException e = assertThrows(CteException.class,
+                () -> util.montaImposto("550001", new BigDecimal("1000.00")));
+        assertEquals("Obrigatório informar Tributação Regular para CClassTrib: 550001", e.getMessage());
+    }
+
     // ─── Totais ──────────────────────────────────────────────────────────────
 
     @Test
