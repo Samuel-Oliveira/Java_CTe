@@ -13,6 +13,13 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
 
+/**
+ * Monta o grupo de IBS/CBS das prestações de um CT-e e acumula os totais do documento.
+ * <p>
+ * Use uma instância por documento: cada chamada de {@code montaImposto} soma nos totais,
+ * que não são zerados, e {@code preencheTotaisIbsCbs} devolve o acumulado.
+ * A classe guarda estado entre as chamadas e não é thread-safe.
+ */
 public class IbsCbsUtil {
 
     private static final String TOTAL_BC_IBS_CBS = "TOTAL_BC_IBS_CBS";
@@ -169,7 +176,7 @@ public class IbsCbsUtil {
         return listaCstIbsCbs.stream()
                 .flatMap(cst -> cst.getClassificacoesTributarias().stream()
                         .map(classTrib -> new AbstractMap.SimpleEntry<>(cst, classTrib)))
-                .filter(entry -> entry.getValue().getCClassTrib().equals(cclassTrib))
+                .filter(entry -> cclassTrib.equals(entry.getValue().getCClassTrib()))
                 .findFirst();
     }
 
