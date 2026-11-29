@@ -156,6 +156,36 @@ class IbsCbsUtilTest {
         });
     }
 
+    /** Primeiro CST com uma classificação sem cClassTrib, seguido de um CST válido. */
+    private static final String JSON_CLASSIFICACAO_SEM_CCLASSTRIB = "[{" +
+            "\"CST\":\"000\"," +
+            "\"IndIBSCBS\":true,\"IndRedAliq\":false,\"IndDif\":false,\"IndTransfCred\":false," +
+            "\"classificacoesTributarias\":[{\"IndTribRegular\":false," +
+            "\"IndCTe\":true,\"IndCTeOS\":true,\"pRedIBS\":null,\"pRedCBS\":null}]" +
+            "},{" +
+            "\"CST\":\"000\"," +
+            "\"IndIBSCBS\":true,\"IndRedAliq\":false,\"IndDif\":false,\"IndTransfCred\":false," +
+            "\"classificacoesTributarias\":[{\"cClassTrib\":\"000001\",\"IndTribRegular\":false," +
+            "\"IndCTe\":true,\"IndCTeOS\":true,\"pRedIBS\":null,\"pRedCBS\":null}]" +
+            "}]";
+
+    @Test
+    @DisplayName("Classificação sem cClassTrib no JSON não impede achar as demais")
+    void classificacaoSemCClassTribNoJson() throws CteException {
+        IbsCbsUtil util = new IbsCbsUtil(JSON_CLASSIFICACAO_SEM_CCLASSTRIB, DocumentoCteEnum.CTE);
+        TTribCTe trib = util.montaImposto("000001", new BigDecimal("1000.00"));
+        assertEquals("000001", trib.getCClassTrib());
+    }
+
+    @Test
+    @DisplayName("Classificação sem cClassTrib no JSON com cClassTrib inexistente lança CteException")
+    void classificacaoSemCClassTribNoJsonInexistente() throws CteException {
+        IbsCbsUtil util = new IbsCbsUtil(JSON_CLASSIFICACAO_SEM_CCLASSTRIB, DocumentoCteEnum.CTE);
+        CteException e = assertThrows(CteException.class,
+                () -> util.montaImposto("INVALIDO", new BigDecimal("1000.00")));
+        assertEquals("CClassTrib inválido ou não encontrado: INVALIDO", e.getMessage());
+    }
+
     @Test
     @DisplayName("JSON inválido lança CteException")
     void jsonInvalido() {
