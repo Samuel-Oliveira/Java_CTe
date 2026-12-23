@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.11.28 às 11:19:49 AM BRT 
+// Gerado em: 2026.12.22 às 09:21:13 PM BRT 
 //
 
 
@@ -227,11 +227,43 @@ public class ObjectFactory {
     }
 
     /**
+     * Create an instance of {@link EvEstornoApropCredPres }
+     * 
+     */
+    public EvEstornoApropCredPres createEvEstornoApropCredPres() {
+        return new EvEstornoApropCredPres();
+    }
+
+    /**
      * Create an instance of {@link EvCancIECTe }
      * 
      */
     public EvCancIECTe createEvCancIECTe() {
         return new EvCancIECTe();
+    }
+
+    /**
+     * Create an instance of {@link EvTribSN }
+     * 
+     */
+    public EvTribSN createEvTribSN() {
+        return new EvTribSN();
+    }
+
+    /**
+     * Create an instance of {@link TTribItemSN }
+     * 
+     */
+    public TTribItemSN createTTribItemSN() {
+        return new TTribItemSN();
+    }
+
+    /**
+     * Create an instance of {@link TTotalSN }
+     * 
+     */
+    public TTotalSN createTTotalSN() {
+        return new TTotalSN();
     }
 
     /**
@@ -264,30 +296,6 @@ public class ObjectFactory {
      */
     public TPagamentoRTC createTPagamentoRTC() {
         return new TPagamentoRTC();
-    }
-
-    /**
-     * Create an instance of {@link EvTributacaoSN }
-     * 
-     */
-    public EvTributacaoSN createEvTributacaoSN() {
-        return new EvTributacaoSN();
-    }
-
-    /**
-     * Create an instance of {@link TTribItemSN }
-     * 
-     */
-    public TTribItemSN createTTribItemSN() {
-        return new TTribItemSN();
-    }
-
-    /**
-     * Create an instance of {@link TTotalSN }
-     * 
-     */
-    public TTotalSN createTTotalSN() {
-        return new TTotalSN();
     }
 
     /**

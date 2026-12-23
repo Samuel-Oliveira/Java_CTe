@@ -7,6 +7,7 @@ import br.com.swconsultoria.cte.schema_400.TRetConsSitCTe;
 import br.com.swconsultoria.cte.schema_400.TConsSitCTe;
 import br.com.swconsultoria.cte.util.ConstantesCte;
 import br.com.swconsultoria.cte.util.ObjetoCTeUtil;
+import br.com.swconsultoria.cte.util.StubUtil;
 import br.com.swconsultoria.cte.util.WebServiceCteUtil;
 import br.com.swconsultoria.cte.util.XmlCteUtil;
 import br.com.swconsultoria.cte.wsdl.cte_consulta.CTeConsultaV4Stub;
@@ -56,8 +57,9 @@ class ConsultaXml {
             CTeConsultaV4Stub.CteDadosMsg dadosMsg = new CTeConsultaV4Stub.CteDadosMsg();
             dadosMsg.setExtraElement(ome);
 
-            CTeConsultaV4Stub stub = new CTeConsultaV4Stub(
-                    WebServiceCteUtil.getUrl(config, ServicosEnum.CONSULTA_XML));
+            String url = WebServiceCteUtil.getUrl(config, ServicosEnum.CONSULTA_XML);
+            CTeConsultaV4Stub stub = new CTeConsultaV4Stub(url);
+            StubUtil.configuraHttpClient(stub, config, url);
 
             // Timeout
             if (ObjetoCTeUtil.verifica(config.getTimeout()).isPresent()) {

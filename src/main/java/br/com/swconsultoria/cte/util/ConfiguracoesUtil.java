@@ -53,17 +53,9 @@ public class ConfiguracoesUtil {
      */
     public static ConfiguracoesCte iniciaConfiguracoes(ConfiguracoesCte configuracoesCte, String cpfCnpj) throws CteException {
 
+        validaConfiguracoes(configuracoesCte, cpfCnpj);
+
         try {
-            if (!ObjetoCTeUtil.verifica(configuracoesCte)
-                    .orElseThrow(() -> new CteException("Configurações não foram criadas"))
-                    .getCertificado().isValido()) {
-                throw new CertificadoException("Certificado vencido ou inválido.");
-            }
-
-            if (configuracoesCte.isValidacaoDocumento() && cpfCnpj != null && !configuracoesCte.getCertificado().getCnpjCpf().substring(0, 8).equals(cpfCnpj.substring(0, 8))) {
-                throw new CertificadoException("Documento do Certificado(" + configuracoesCte.getCertificado().getCnpjCpf() + ") não equivale ao Documento do Emissor(" + cpfCnpj + ")");
-            }
-
             if (ObjetoCTeUtil.verifica(configuracoesCte.getCacert()).isPresent()) {
                 CertificadoService.inicializaCertificado(configuracoesCte.getCertificado(), configuracoesCte.getCacert());
             } else {
@@ -75,6 +67,28 @@ public class ConfiguracoesUtil {
         }
 
         return configuracoesCte;
+    }
+
+    /**
+     * Confere a configuração e o certificado sem registrar o certificado SSL no processo. Para o que só assina ou
+     * monta XML: registrar ali trocaria o certificado da conexão de outra empresa em andamento.
+     */
+    static void validaConfiguracoes(ConfiguracoesCte configuracoesCte, String cpfCnpj) throws CteException {
+
+        try {
+            if (!ObjetoCTeUtil.verifica(configuracoesCte)
+                    .orElseThrow(() -> new CteException("Configurações não foram criadas"))
+                    .getCertificado().isValido()) {
+                throw new CertificadoException("Certificado vencido ou inválido.");
+            }
+
+            if (configuracoesCte.isValidacaoDocumento() && cpfCnpj != null && !configuracoesCte.getCertificado().getCnpjCpf().substring(0, 8).equals(cpfCnpj.substring(0, 8))) {
+                throw new CertificadoException("Documento do Certificado(" + configuracoesCte.getCertificado().getCnpjCpf() + ") não equivale ao Documento do Emissor(" + cpfCnpj + ")");
+            }
+
+        } catch (CertificadoException e) {
+            throw new CteException(e);
+        }
     }
 
 }

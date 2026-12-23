@@ -9,6 +9,7 @@ import br.com.swconsultoria.cte.schema_400.DistDFeInt;
 import br.com.swconsultoria.cte.schema_400.RetDistDFeInt;
 import br.com.swconsultoria.cte.util.ConstantesCte;
 import br.com.swconsultoria.cte.util.ObjetoCTeUtil;
+import br.com.swconsultoria.cte.util.StubUtil;
 import br.com.swconsultoria.cte.util.WebServiceCteUtil;
 import br.com.swconsultoria.cte.util.XmlCteUtil;
 import br.com.swconsultoria.cte.wsdl.CTeDistribuicaoDFe.CTeDistribuicaoDFeStub;
@@ -79,8 +80,9 @@ class DistribuicaoDFe {
             CTeDistribuicaoDFeStub.CteDistDFeInteresse distDFeInteresse = new CTeDistribuicaoDFeStub.CteDistDFeInteresse();
             distDFeInteresse.setCteDadosMsg(dadosMsgType0);
 
-            CTeDistribuicaoDFeStub stub = new CTeDistribuicaoDFeStub(
-                    WebServiceCteUtil.getUrl(config, ServicosEnum.DISTRIBUICAO_DFE));
+            String url = WebServiceCteUtil.getUrl(config, ServicosEnum.DISTRIBUICAO_DFE);
+            CTeDistribuicaoDFeStub stub = new CTeDistribuicaoDFeStub(url);
+            StubUtil.configuraHttpClient(stub, config, url);
 
             // Timeout
             if (ObjetoCTeUtil.verifica(config.getTimeout()).isPresent()) {

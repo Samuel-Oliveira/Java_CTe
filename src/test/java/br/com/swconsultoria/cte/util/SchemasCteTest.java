@@ -1,10 +1,15 @@
 package br.com.swconsultoria.cte.util;
 
+import br.com.swconsultoria.cte.schema_400.Duto;
 import br.com.swconsultoria.cte.schema_400.TCTeSimp;
 import br.com.swconsultoria.cte.schema_400.TTribCTe;
 import br.com.swconsultoria.cte.schema_400.TTribSN;
 import br.com.swconsultoria.cte.schema_400_eventos.EvApropriaCredPres;
 import br.com.swconsultoria.cte.schema_400_eventos.EvCancTribSN;
+import br.com.swconsultoria.cte.schema_400_eventos.EvEstornoApropCredPres;
+import br.com.swconsultoria.cte.schema_400_eventos.EvTribSN;
+import br.com.swconsultoria.cte.schema_400_eventos.TTotalSN;
+import br.com.swconsultoria.cte.schema_400_eventos.TTribItemSN;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -25,7 +30,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Confere a pasta schemas/ (NT 2026.005 RTC SN v1.00) e as classes JAXB geradas a partir dela,
+ * Confere a pasta schemas/ (NT 2026.005 RTC SN v1.01) e as classes JAXB geradas a partir dela,
  * sem rede nem certificado.
  */
 class SchemasCteTest {
@@ -64,6 +69,60 @@ class SchemasCteTest {
         String xml = marshal(ev);
 
         assertDoesNotThrow(() -> schema("evApropriaCredPres_v4.00.xsd").newValidator()
+                .validate(new StreamSource(new StringReader(xml))));
+    }
+
+    @Test
+    @DisplayName("evento 211111 gerado pelo JAXB valida no evEstornoApropCredPres_v4.00.xsd")
+    void eventoEstornoApropriacaoCreditoPresumidoValida() throws Exception {
+        EvEstornoApropCredPres ev = new EvEstornoApropCredPres();
+        ev.setDescEvento("Estorno da Apropriacao do Credito Presumido");
+        ev.setNProt("143260000000001");
+        ev.setNProtApropCredPres("143260000000002");
+        ev.setIdEvento("52261212345678000195570010000001231000001234" + "211110" + "001");
+        ev.setVCredPresIBS("10.00");
+        ev.setVCredPresCBS("20.00");
+
+        String xml = marshal(ev);
+
+        assertDoesNotThrow(() -> schema("evEstornoApropCredPres_v4.00.xsd").newValidator()
+                .validate(new StreamSource(new StringReader(xml))));
+    }
+
+    @Test
+    @DisplayName("evento 412140 usa a raiz evTribSN (NT 2026.005 v1.01), valida no XSD e faz ida e volta pelo JAXB")
+    void eventoTributacaoSnIdaVolta() throws Exception {
+        EvTribSN ev = new EvTribSN();
+        ev.setDescEvento("Tributacao do Simples Nacional");
+        ev.setNProt("135260000000001");
+        TTribItemSN item = new TTribItemSN();
+        item.setNItem("1");
+        item.setVRBSNItem("100.00");
+        item.setTpRBSN("1");
+        ev.getGTribItemSN().add(item);
+        TTotalSN total = new TTotalSN();
+        total.setVRBSNTot("100.00");
+        ev.setGTotalSN(total);
+
+        String xml = marshal(ev);
+        assertTrue(xml.contains("<evTribSN"), xml);
+        schema("evTributacaoSN_v1.00.xsd").newValidator().validate(new StreamSource(new StringReader(xml)));
+
+        assertEquals("100.00", XmlCteUtil.xmlToObject(xml, EvTribSN.class).getGTotalSN().getVRBSNTot());
+    }
+
+    @Test
+    @DisplayName("modal dutoviario com dRefPgto valida no XSD (NT 2026.004 v1.02)")
+    void dutoviarioComDataReferenciaPagamento() throws Exception {
+        Duto duto = new Duto();
+        duto.setVTar("1.000000");
+        duto.setDIni("2026-12-01");
+        duto.setDFim("2026-12-31");
+        duto.setDRefPgto("2026-12-31");
+
+        String xml = marshal(duto);
+
+        assertDoesNotThrow(() -> schema("cteModalDutoviario_v4.00.xsd").newValidator()
                 .validate(new StreamSource(new StringReader(xml))));
     }
 

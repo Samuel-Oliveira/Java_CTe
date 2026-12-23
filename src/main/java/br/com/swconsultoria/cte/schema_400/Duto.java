@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.03.21 às 07:12:45 PM BRT 
+// Gerado em: 2026.12.22 às 09:21:08 PM BRT 
 //
 
 
@@ -28,6 +28,7 @@ import javax.xml.bind.annotation.XmlType;
  *         &lt;element name="vTar" type="{http://www.portalfiscal.inf.br/cte}TDec_0906Opc" minOccurs="0"/>
  *         &lt;element name="dIni" type="{http://www.portalfiscal.inf.br/cte}TData"/>
  *         &lt;element name="dFim" type="{http://www.portalfiscal.inf.br/cte}TData"/>
+ *         &lt;element name="dRefPgto" type="{http://www.portalfiscal.inf.br/cte}TData" minOccurs="0"/>
  *         &lt;element name="classDuto" minOccurs="0">
  *           &lt;simpleType>
  *             &lt;restriction base="{http://www.w3.org/2001/XMLSchema}string">
@@ -83,6 +84,7 @@ import javax.xml.bind.annotation.XmlType;
     "vTar",
     "dIni",
     "dFim",
+    "dRefPgto",
     "classDuto",
     "tpContratacao",
     "codPontoEntrada",
@@ -97,6 +99,7 @@ public class Duto {
     protected String dIni;
     @XmlElement(required = true)
     protected String dFim;
+    protected String dRefPgto;
     protected String classDuto;
     protected String tpContratacao;
     protected String codPontoEntrada;
@@ -173,6 +176,30 @@ public class Duto {
      */
     public void setDFim(String value) {
         this.dFim = value;
+    }
+
+    /**
+     * Obtém o valor da propriedade dRefPgto.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getDRefPgto() {
+        return dRefPgto;
+    }
+
+    /**
+     * Define o valor da propriedade dRefPgto.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setDRefPgto(String value) {
+        this.dRefPgto = value;
     }
 
     /**

@@ -12,6 +12,7 @@ import lombok.extern.java.Log;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 
 /**
  * @author Samuel Oliveira
@@ -159,7 +160,8 @@ public class ConfiguracoesCte {
                 System.setProperty("file.encoding", "UTF-8");
                 Field charset = Charset.class.getDeclaredField("defaultCharset");
                 charset.setAccessible(true);
-                charset.set(null, null);
+                // direto em UTF-8: com null, outra thread podia ler o charset padrão nulo
+                charset.set(null, StandardCharsets.UTF_8);
             } catch (NoSuchFieldException | IllegalAccessException e) {
                 throw new CertificadoException("Erro ao setar Encoding.");
             }
@@ -167,8 +169,8 @@ public class ConfiguracoesCte {
 
         log.info(String.format("JAVA-CTE | Samuel Oliveira | samuel@swconsultoria.com.br " +
                         "| VERSAO=%s | DATA_VERSAO=%s | PASTA_SCHEMAS=%s | AMBIENTE=%s | ESTADO=%s",
-                "4.00.16",
-                "28/11/2026",
+                "4.00.17",
+                "23/12/2026",
                 pastaSchemas,
                 ambiente,
                 estado.getNome().toUpperCase()));

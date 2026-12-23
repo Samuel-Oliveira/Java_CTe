@@ -62,7 +62,7 @@ public final class ObjetoCTeUtil {
         qrCode.append(chave);
         qrCode.append("&tpAmb=");
         qrCode.append(configuracoesCTe.getAmbiente().getCodigo());
-        if (chave.charAt(34) == '2') {
+        if (exigeAssinaturaQrCode(chave)) {
             qrCode.append("&sign=");
             try {
                 qrCode.append(assinaSign(chave, configuracoesCTe.getCertificado()));
@@ -73,6 +73,15 @@ public final class ObjetoCTeUtil {
 
         return qrCode.toString();
 
+    }
+
+    /**
+     * O QR Code leva o parâmetro sign na Contingência Offline (tpEmis = 2) e no EPEC (tpEmis = 4),
+     * regras G215/G217 da NT 2026.004. O tpEmis é a posição 35 da chave de acesso.
+     */
+    static boolean exigeAssinaturaQrCode(String chave) {
+        char tpEmis = chave.charAt(34);
+        return tpEmis == '2' || tpEmis == '4';
     }
 
     private static String assinaSign(String id, Certificado certificado) throws NoSuchAlgorithmException, CertificadoException,

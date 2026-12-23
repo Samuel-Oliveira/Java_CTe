@@ -13,6 +13,13 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
 
+/**
+ * Monta o grupo de IBS/CBS das prestações de um CT-e e acumula os totais do documento.
+ * <p>
+ * Use uma instância por documento: cada chamada de {@code montaImposto} soma nos totais,
+ * que não são zerados, e {@code preencheTotaisIbsCbs} devolve o acumulado.
+ * A classe guarda estado entre as chamadas e não é thread-safe.
+ */
 public class IbsCbsUtil {
 
     private static final String TOTAL_BC_IBS_CBS = "TOTAL_BC_IBS_CBS";
@@ -148,16 +155,20 @@ public class IbsCbsUtil {
     }
 
     private void filtraCClasstrib(String cclassTrib, String cclassTribRegular) {
-        buscarCstEClassificacao(cclassTrib).ifPresent(entry -> {
-            cstIbsCbs = entry.getKey();
-            classTribIbsCbs = entry.getValue();
-        });
+        // Atribui ou limpa os quatro campos a cada chamada: a instância é reutilizada nas várias prestações,
+        // e um cClassTrib não encontrado não pode herdar os dados da chamada anterior.
+        Optional<AbstractMap.SimpleEntry<CstDTO, ClassificacaoTributariaDTO>> achado =
+                buscarCstEClassificacao(cclassTrib);
+        cstIbsCbs = achado.map(AbstractMap.SimpleEntry::getKey).orElse(null);
+        classTribIbsCbs = achado.map(AbstractMap.SimpleEntry::getValue).orElse(null);
 
+        cstIbsCbsTribRegular = null;
+        classTribIbsCbsTribRegular = null;
         if (cclassTribRegular != null && !cclassTribRegular.isEmpty()) {
-            buscarCstEClassificacao(cclassTribRegular).ifPresent(entry -> {
-                cstIbsCbsTribRegular = entry.getKey();
-                classTribIbsCbsTribRegular = entry.getValue();
-            });
+            Optional<AbstractMap.SimpleEntry<CstDTO, ClassificacaoTributariaDTO>> achadoRegular =
+                    buscarCstEClassificacao(cclassTribRegular);
+            cstIbsCbsTribRegular = achadoRegular.map(AbstractMap.SimpleEntry::getKey).orElse(null);
+            classTribIbsCbsTribRegular = achadoRegular.map(AbstractMap.SimpleEntry::getValue).orElse(null);
         }
     }
 
@@ -165,7 +176,7 @@ public class IbsCbsUtil {
         return listaCstIbsCbs.stream()
                 .flatMap(cst -> cst.getClassificacoesTributarias().stream()
                         .map(classTrib -> new AbstractMap.SimpleEntry<>(cst, classTrib)))
-                .filter(entry -> entry.getValue().getCClassTrib().equals(cclassTrib))
+                .filter(entry -> cclassTrib.equals(entry.getValue().getCClassTrib()))
                 .findFirst();
     }
 

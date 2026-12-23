@@ -372,6 +372,10 @@ class ImpressaoDacteUtilTest {
 
         String epec = producao.replace("<tpEmis>1</tpEmis>", "<tpEmis>4</tpEmis>").replaceAll("(?s)<protCTe.*</protCTe>", "");
         assertNull(LeitorDacte.ler(new XmlDacte(epec)).getMarcaDagua(), "EPEC sai antes da autorização, sem a marca de pré-visualização");
+
+        String offline = producao.replace("<tpEmis>1</tpEmis>", "<tpEmis>2</tpEmis>").replaceAll("(?s)<protCTe.*</protCTe>", "");
+        assertNull(LeitorDacte.ler(new XmlDacte(offline)).getMarcaDagua(),
+                "Contingência Offline sai antes da autorização, sem a marca de pré-visualização");
     }
 
     @Test

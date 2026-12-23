@@ -1,4 +1,4 @@
-# Java-CTe [![MIT License](https://img.shields.io/github/license/Samuel-Oliveira/Java_CTe.svg) ](https://github.com/Samuel-Oliveira/Java_CTe/blob/master/LICENSE) [![Maven Central](https://img.shields.io/maven-central/v/br.com.swconsultoria/java-cte.svg?label=Maven%20Central)](https://search.maven.org/artifact/br.com.swconsultoria/java-cte/4.00.16/jar)
+# Java-CTe [![MIT License](https://img.shields.io/github/license/Samuel-Oliveira/Java_CTe.svg) ](https://github.com/Samuel-Oliveira/Java_CTe/blob/master/LICENSE) [![Maven Central](https://img.shields.io/maven-central/v/br.com.swconsultoria/java-cte.svg?label=Maven%20Central)](https://search.maven.org/artifact/br.com.swconsultoria/java-cte/4.00.17/jar)
 API Java para consumo do WebService de CTe
 
 ## Dúvidas, Sugestões ou Consultoria
@@ -18,18 +18,30 @@ Para Iniciar :
 <dependency>
     <groupId>br.com.swconsultoria</groupId>
     <artifactId>java-cte</artifactId>
-    <version>4.00.16</version>
+    <version>4.00.17</version>
 </dependency>
 ```
 
 - Gradle :
 ```groovy
 dependencies {
-    implementation "br.com.swconsultoria:java-cte:4.00.16"
+    implementation "br.com.swconsultoria:java-cte:4.00.17"
 }
 ```
 
 Veja a [Wiki](https://Samuel-Oliveira.github.io/Java_CTe/), para ter um Tutorial Completo.
+
+## Várias empresas no mesmo processo
+
+Por padrão, o certificado da conexão com a SEFAZ vale para o processo inteiro. Quem emite para mais de uma empresa ao mesmo tempo deve ligar o modo multithreading em cada certificado; assim, cada chamada se conecta com o certificado da própria configuração:
+
+```java
+Certificado certificado = CertificadoService.certificadoPfxBytes(pfx, senha);
+certificado.setModoMultithreading(true);
+ConfiguracoesCte config = ConfiguracoesCte.criarConfiguracoes(EstadosEnum.GO, AmbienteEnum.HOMOLOGACAO, certificado, "caminho/schemas");
+```
+
+Com `setCacert`, crie uma `ConfiguracoesCte` por chamada, cada uma com o seu `InputStream`: ele é lido uma única vez.
 
 ## Impressão do DACTE
 
@@ -81,7 +93,7 @@ Os caminhos de `setTemplate` e `setLogoArquivo` são configuração do servidor,
 - Canhoto, emitente com logo, identificação (modal, modelo, série, número, folha, emissão), código de barras e chave, QR Code do `infCTeSupl`, protocolo, CFOP e natureza da operação, tipo do CT-e e do serviço, tomador, CT-e globalizado, Suframa do destinatário, início e término da prestação.
 - Remetente, destinatário, expedidor e recebedor (os dois últimos quando houver um deles), tomador do serviço (`toma3` ou `toma4`), carga com todas as quantidades (`infQ`), componentes do valor da prestação, ICMS (todos os grupos), IBS e CBS (quando o XML traz o grupo `IBSCBS`), documentos originários (NF-e, NF em papel, outros documentos e DC-e) e veículos novos, em duas colunas e com o cabeçalho repetido quando passam para outra folha.
 - Modal rodoviário (RNTRC), observações (`xObs` e `ObsCont`) e reservado ao fisco (`ObsFisco` e `infAdFisco`).
-- Marca d'água: CT-e cancelado (`cStat` 101), homologação, contingência FS-DA e "SEM VALOR FISCAL" para o XML de produção sem protocolo (exceto FS-DA e EPEC).
+- Marca d'água: CT-e cancelado (`cStat` 101), homologação, contingência FS-DA e "SEM VALOR FISCAL" para o XML de produção sem protocolo (exceto FS-DA, EPEC e Contingência Offline).
 
 Não cobre: CT-e OS (modelo 67), CT-e Simplificado e GTV-e, que só saem com template próprio; o quadro específico dos modais aéreo, aquaviário, ferroviário, dutoviário e multimodal (sai só o nome do modal); o DACTE em paisagem (`tpImp=2` sai em retrato); documentos anteriores (`docAnt`), cobrança (`cobr`), ordens de coleta, previsão de entrega e os dados da entrada em contingência. O quadro do IBS e da CBS segue o arranjo dos demais quadros; a disposição dele não foi conferida com uma Nota Técnica do DACTE.
 
@@ -149,6 +161,16 @@ import br.com.swconsultoria.cte.schema_400_eventos.TEvento;
 ________________________________________________________________________________________________
 
 # Historico de Versões
+
+## v4.00.17 - 23/12/2026 - Schemas PL. RTC NT 2026.005 SN v1.01 (02/12/2026)
+- Corrigido certificado trocado entre empresas em assinaturas simultâneas
+- Os serviços passam a respeitar o modo multithreading do `Certificado`: conexão com o certificado de cada empresa. É preciso ligar o modo (ver "Várias empresas no mesmo processo")
+- Atualização dos schemas XSD para a NT 2026.005 RTC SN v1.01, que inclui a NT 2026.004 RTC v1.02. Atualize a sua pasta de schemas
+- **Breaking change**: a classe do evento 412140 passa de `EvTributacaoSN` para `EvTribSN`
+- Novo evento de Estorno da Apropriação de Crédito Presumido (211111): `Cte.estornoApropriacaoCreditoPresumido`
+- Eventos com `valida=true` passam a validar também o conteúdo do `detEvento`
+- Corrigidos o código do EPEC, a marca do DACTE em Contingência Offline e o `sign` do QR Code no EPEC
+- Corrigido `IbsCbsUtil`: `cClassTrib` herdado da prestação anterior e NPE com classificação sem `cClassTrib`
 
 ## v4.00.16 - 28/11/2026 - Schemas PL. RTC NT 2026.005 SN v1.00 (11/11/2026)
 - Atualização dos schemas XSD para a NT 2026.005 RTC SN v1.00, que inclui a NT 2026.004 RTC v1.01
