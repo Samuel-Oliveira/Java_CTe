@@ -6,8 +6,15 @@
 
 - Em assinaturas simultâneas com certificados diferentes, o XML de uma empresa podia sair assinado com a chave ou o certificado de outra. O `Assinar` guardava os dois em campos estáticos; agora são locais a cada chamada. A API pública e o XML não mudam. É a mesma correção da java-nfe 4.3.4.
 - Vale para tudo o que a biblioteca assina: CT-e, CT-e OS, CT-e Simplificado e eventos. Merece atenção a segunda assinatura feita por `CancelamentoUtil.criaProcEventoCancelamento` e `CartaCorrecaoUtil`, que só monta o XML guardado pelo emissor: a SEFAZ não a recebe, então um certificado trocado ali não gerava rejeição.
-- A conexão com a SEFAZ é outro ponto e não mudou: o certificado do SSL continua valendo para o processo inteiro, porque os serviços desta biblioteca ainda não usam o modo multithreading do `Certificado`.
+- A conexão com a SEFAZ é outro ponto: ver a seção seguinte.
 - Novo `AssinarConcorrenteTest`, com dois certificados autoassinados e fictícios (`src/test/resources/assinar-empresa-*.pfx`).
+
+### Conexão com a SEFAZ: certificado SSL por empresa
+
+- Os serviços passam a respeitar o modo multithreading do `Certificado` (`certificado.setModoMultithreading(true)`), como na java-nfe: cada chamada se conecta com o certificado da própria configuração, sem usar nem trocar o do processo. Vale para status, consulta, distribuição de DF-e, envio de CT-e, CT-e OS e CT-e Simplificado e todos os eventos. Antes o modo era ignorado: a conexão saía com o último certificado registrado no processo, ou sem nenhum.
+- **Quem emite para mais de uma empresa no mesmo processo precisa ligar o modo.** Sem ele, que continua sendo o padrão, nada muda: o certificado do SSL vale para o processo inteiro, e envios simultâneos podem se conectar com o de outra empresa.
+- `CancelamentoUtil.criaProcEventoCancelamento` e `CartaCorrecaoUtil.criaProcEventoCCe`, que só montam XML, deixam de registrar o certificado SSL no processo. Continuam recusando certificado vencido.
+- Novo `CertificadoConexaoTest`: servidor HTTPS local que exige o certificado do cliente e confere qual empresa se conectou em cada serviço, sem acesso à SEFAZ.
 
 ### Schemas PL_CTe_400 NT 2026.005 RTC SN v1.01 (SVRS, 02/12/2026)
 

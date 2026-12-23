@@ -6,6 +6,7 @@ import br.com.swconsultoria.cte.dom.enuns.ServicosEnum;
 import br.com.swconsultoria.cte.exception.CteException;
 import br.com.swconsultoria.cte.schema_400.TCTeOS;
 import br.com.swconsultoria.cte.schema_400.TRetCTeOS;
+import br.com.swconsultoria.cte.util.StubUtil;
 import br.com.swconsultoria.cte.util.WebServiceCteUtil;
 import br.com.swconsultoria.cte.util.XmlCteUtil;
 import br.com.swconsultoria.cte.wsdl.cte_recepcao_os.CTeRecepcaoOSV4Stub;
@@ -84,8 +85,9 @@ class EnvioCteOS {
             CTeRecepcaoOSV4Stub.CteDadosMsg dadosMsg = new CTeRecepcaoOSV4Stub.CteDadosMsg();
             dadosMsg.setCteDadosMsg(XmlCteUtil.xmlToGZip(xml));
 
-            CTeRecepcaoOSV4Stub stub = new CTeRecepcaoOSV4Stub(
-                    WebServiceCteUtil.getUrl(config, ServicosEnum.ENVIO_CTE_OS));
+            String url = WebServiceCteUtil.getUrl(config, ServicosEnum.ENVIO_CTE_OS);
+            CTeRecepcaoOSV4Stub stub = new CTeRecepcaoOSV4Stub(url);
+            StubUtil.configuraHttpClient(stub, config, url);
             CTeRecepcaoOSV4Stub.CteRecepcaoOSResult result = stub.cteRecepcaoOS(dadosMsg);
 
             return XmlCteUtil.xmlToObject(result.getExtraElement().toString(), TRetCTeOS.class);

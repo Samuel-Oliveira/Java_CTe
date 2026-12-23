@@ -6,6 +6,7 @@ import br.com.swconsultoria.cte.dom.enuns.ServicosEnum;
 import br.com.swconsultoria.cte.exception.CteException;
 import br.com.swconsultoria.cte.schema_400.TCTeSimp;
 import br.com.swconsultoria.cte.schema_400.TRetCTeSimp;
+import br.com.swconsultoria.cte.util.StubUtil;
 import br.com.swconsultoria.cte.util.WebServiceCteUtil;
 import br.com.swconsultoria.cte.util.XmlCteUtil;
 import br.com.swconsultoria.cte.wsdl.cte_recepcao_simp.CTeRecepcaoSimpV4Stub;
@@ -82,8 +83,9 @@ class EnvioCteSimp {
             CTeRecepcaoSimpV4Stub.CteDadosMsg dadosMsg = new CTeRecepcaoSimpV4Stub.CteDadosMsg();
             dadosMsg.setCteDadosMsg(XmlCteUtil.xmlToGZip(xml));
 
-            CTeRecepcaoSimpV4Stub stub = new CTeRecepcaoSimpV4Stub(
-                    WebServiceCteUtil.getUrl(config, ServicosEnum.ENVIO_CTE_SIMP));
+            String url = WebServiceCteUtil.getUrl(config, ServicosEnum.ENVIO_CTE_SIMP);
+            CTeRecepcaoSimpV4Stub stub = new CTeRecepcaoSimpV4Stub(url);
+            StubUtil.configuraHttpClient(stub, config, url);
             CTeRecepcaoSimpV4Stub.CteRecepcaoSimpResult result = stub.cteRecepcaoSimp(dadosMsg);
 
             TRetCTeSimp retCte = XmlCteUtil.xmlToObject(result.getExtraElement().toString(),

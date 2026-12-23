@@ -93,8 +93,9 @@ public class CartaCorrecaoUtil {
         xml = xml.replace(" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\"", "")
                 .replace("<evento v", "<evento xmlns=\"http://www.portalfiscal.inf.br/cte\" v");
 
+        ConfiguracoesUtil.validaConfiguracoes(configuracoesCte, null);
         enviEvento = XmlCteUtil.xmlToObject(
-                Assinar.assinaCte(ConfiguracoesUtil.iniciaConfiguracoes(configuracoesCte), xml, AssinaturaEnum.EVENTO),
+                Assinar.assinaCte(configuracoesCte, xml, AssinaturaEnum.EVENTO),
                 TEvento.class);
 
         TProcEvento procEvento = new TProcEvento();
