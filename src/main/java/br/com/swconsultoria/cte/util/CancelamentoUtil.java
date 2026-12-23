@@ -92,7 +92,8 @@ public class CancelamentoUtil {
                 .replace(" xmlns:ns2=\"http://www.w3.org/2000/09/xmldsig#\"", "")
                 .replace("<evento v", "<evento xmlns=\"http://www.portalfiscal.inf.br/cte\" v");
 
-        String assinado = Assinar.assinaCte(ConfiguracoesUtil.iniciaConfiguracoes(config), xml, AssinaturaEnum.EVENTO);
+        ConfiguracoesUtil.validaConfiguracoes(config, null);
+        String assinado = Assinar.assinaCte(config, xml, AssinaturaEnum.EVENTO);
 
         TProcEvento procEvento = new TProcEvento();
         procEvento.setVersao(ConstantesCte.VERSAO.CTE);

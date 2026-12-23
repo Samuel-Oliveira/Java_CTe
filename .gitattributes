@@ -8,3 +8,4 @@
 *.png binary
 *.jpg binary
 *.keystore binary
+*.pfx binary

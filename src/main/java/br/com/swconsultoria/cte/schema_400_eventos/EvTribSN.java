@@ -2,7 +2,7 @@
 // Este arquivo foi gerado pela Arquitetura JavaTM para Implementação de Referência (JAXB) de Bind XML, v2.2.8-b130911.1802 
 // Consulte <a href="http://java.sun.com/xml/jaxb">http://java.sun.com/xml/jaxb</a> 
 // Todas as modificações neste arquivo serão perdidas após a recompilação do esquema de origem. 
-// Gerado em: 2026.11.28 às 11:19:49 AM BRT 
+// Gerado em: 2026.12.22 às 09:21:13 PM BRT 
 //
 
 
@@ -54,8 +54,8 @@ import javax.xml.bind.annotation.XmlType;
     "gTribItemSN",
     "gTotalSN"
 })
-@XmlRootElement(name = "evTributacaoSN")
-public class EvTributacaoSN {
+@XmlRootElement(name = "evTribSN")
+public class EvTribSN {
 
     @XmlElement(required = true)
     protected String descEvento;

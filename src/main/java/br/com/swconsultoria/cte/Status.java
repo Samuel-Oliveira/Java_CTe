@@ -6,6 +6,7 @@ import br.com.swconsultoria.cte.exception.CteException;
 import br.com.swconsultoria.cte.schema_400.TConsStatServ;
 import br.com.swconsultoria.cte.schema_400.TRetConsStatServ;
 import br.com.swconsultoria.cte.util.ConstantesCte;
+import br.com.swconsultoria.cte.util.StubUtil;
 import br.com.swconsultoria.cte.util.WebServiceCteUtil;
 import br.com.swconsultoria.cte.util.XmlCteUtil;
 import br.com.swconsultoria.cte.wsdl.cte_status_servico.CTeStatusServicoV4Stub;
@@ -75,8 +76,9 @@ class Status {
             CTeStatusServicoV4Stub.CteDadosMsg dadosMsg = new CTeStatusServicoV4Stub.CteDadosMsg();
             dadosMsg.setExtraElement(ome);
 
-            CTeStatusServicoV4Stub stub = new CTeStatusServicoV4Stub(
-                    WebServiceCteUtil.getUrl(config, ServicosEnum.STATUS_SERVICO));
+            String url = WebServiceCteUtil.getUrl(config, ServicosEnum.STATUS_SERVICO);
+            CTeStatusServicoV4Stub stub = new CTeStatusServicoV4Stub(url);
+            StubUtil.configuraHttpClient(stub, config, url);
 
             CTeStatusServicoV4Stub.CteStatusServicoCTResult result = stub.cteStatusServicoCT(dadosMsg);
 

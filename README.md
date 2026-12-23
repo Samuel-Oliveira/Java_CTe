@@ -31,6 +31,18 @@ dependencies {
 
 Veja a [Wiki](https://Samuel-Oliveira.github.io/Java_CTe/), para ter um Tutorial Completo.
 
+## Várias empresas no mesmo processo
+
+Por padrão, o certificado da conexão com a SEFAZ vale para o processo inteiro. Quem emite para mais de uma empresa ao mesmo tempo deve ligar o modo multithreading em cada certificado; assim, cada chamada se conecta com o certificado da própria configuração:
+
+```java
+Certificado certificado = CertificadoService.certificadoPfxBytes(pfx, senha);
+certificado.setModoMultithreading(true);
+ConfiguracoesCte config = ConfiguracoesCte.criarConfiguracoes(EstadosEnum.GO, AmbienteEnum.HOMOLOGACAO, certificado, "caminho/schemas");
+```
+
+Com `setCacert`, crie uma `ConfiguracoesCte` por chamada, cada uma com o seu `InputStream`: ele é lido uma única vez.
+
 ## Impressão do DACTE
 
 A impressão do DACTE (Documento Auxiliar do Conhecimento de Transporte Eletrônico) fica no pacote `br.com.swconsultoria.cte.impressao`: template Thymeleaf, HTML e PDF pelo openhtmltopdf, com o código de barras (Code-128C) e o QR Code gerados pelo zxing. Ela substitui o DACTE Jasper da biblioteca [Java_Danfe](https://github.com/Samuel-Oliveira/Java_Danfe), descontinuada, e imprime tudo o que aquele leiaute imprimia, em arranjo equivalente.

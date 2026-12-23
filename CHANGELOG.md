@@ -2,12 +2,39 @@
 
 ## Próxima versão
 
+### Assinatura: certificado trocado entre empresas
+
+- Em assinaturas simultâneas com certificados diferentes, o XML de uma empresa podia sair assinado com a chave ou o certificado de outra. O `Assinar` guardava os dois em campos estáticos; agora são locais a cada chamada. A API pública e o XML não mudam. É a mesma correção da java-nfe 4.3.4.
+- Vale para tudo o que a biblioteca assina: CT-e, CT-e OS, CT-e Simplificado e eventos. Merece atenção a segunda assinatura feita por `CancelamentoUtil.criaProcEventoCancelamento` e `CartaCorrecaoUtil`, que só monta o XML guardado pelo emissor: a SEFAZ não a recebe, então um certificado trocado ali não gerava rejeição.
+- A conexão com a SEFAZ é outro ponto: ver a seção seguinte.
+- `ConfiguracoesCte.criarConfiguracoes` podia derrubar com `NullPointerException` uma assinatura em andamento em outra thread (Java 8 a 11): deixava nulo, por um instante, o charset padrão do processo. Agora grava UTF-8 direto (`ConfiguracoesCteTest`).
+- O XML assinado é lido sempre em UTF-8, sem depender do charset da máquina. No Java 12 ao 17 no Windows, os acentos podiam sair trocados sem `-Dfile.encoding=UTF-8`.
+- Novo `AssinarConcorrenteTest`, com dois certificados autoassinados e fictícios (`src/test/resources/assinar-empresa-*.pfx`).
+
+### Conexão com a SEFAZ: certificado SSL por empresa
+
+- Os serviços passam a respeitar o modo multithreading do `Certificado` (`certificado.setModoMultithreading(true)`), como na java-nfe: cada chamada se conecta com o certificado da própria configuração, sem usar nem trocar o do processo. Vale para status, consulta, distribuição de DF-e, envio de CT-e, CT-e OS e CT-e Simplificado e todos os eventos. Antes o modo era ignorado: a conexão saía com o último certificado registrado no processo, ou sem nenhum.
+- **Quem emite para mais de uma empresa no mesmo processo precisa ligar o modo.** Sem ele, que continua sendo o padrão, a conexão não muda: o certificado do SSL vale para o processo inteiro, e envios simultâneos podem se conectar com o de outra empresa.
+- `CancelamentoUtil.criaProcEventoCancelamento` e `CartaCorrecaoUtil.criaProcEventoCCe`, que só montam XML, deixam de registrar o certificado SSL no processo. Continuam recusando certificado vencido.
+- Novo `CertificadoConexaoTest`: servidor HTTPS local que exige o certificado do cliente e confere qual empresa se conectou em cada serviço, sem acesso à SEFAZ.
+
+### Schemas PL_CTe_400 NT 2026.005 RTC SN v1.01 (SVRS, 02/12/2026)
+
+A pasta `schemas/` passa para o pacote da NT 2026.005 RTC SN v1.01, que já traz o da NT 2026.004 RTC v1.02. As duas entraram em produção em 14/12/2026, exceto o evento 412140 (Tributação do SN), que a NT ainda marca como implementação futura. Mudaram `cteModalDutoviario_v4.00.xsd`, `cteTiposBasico_v4.00.xsd` e `evTributacaoSN_v1.00.xsd`, e entrou `evEstornoApropCredPres_v4.00.xsd`; os demais arquivos do pacote vieram iguais. O `schemas.zip` foi regerado.
+
+- **QUEBRA DE COMPILAÇÃO** (vinda do Schema): a raiz do evento 412140 passou de `evTributacaoSN` para `evTribSN`, então a classe `EvTributacaoSN` agora é `EvTribSN`, com os mesmos campos, e o método do `ObjectFactory` é `createEvTribSN()`. O evento é gerado pela Administração Tributária: só afeta quem lê o XML dele. O arquivo continua `evTributacaoSN_v1.00.xsd`.
+- Novo evento de Estorno da Apropriação de Crédito Presumido (211111), do tomador, para estornar valores de um evento 211110 autorizado. Vai sempre para a SVRS, inclusive em contingência SVC: classe `EvEstornoApropCredPres`, `Cte.estornoApropriacaoCreditoPresumido(config, evento, valida)`, `ServicosEnum` e `EventosEnum.ESTORNO_APROPRIACAO_CREDITO_PRESUMIDO`.
+- Modal dutoviário: nova tag opcional `dRefPgto` (data de referência do pagamento), `Duto.getDRefPgto()` / `setDRefPgto(String)`.
+- E-mail (`TEmail`) com padrão mais rígido: não aceita espaço nem um segundo `@`, e o domínio precisa de um ponto seguido de ao menos 2 caracteres. Com a validação ligada, a biblioteca passa a recusar antes do envio e-mails que o schema anterior aceitava, como `a@b.c`.
+- Só regras de validação da SEFAZ, sem mudança de leiaute: o CT-e Globalizado (`indGlobalizado`) passa a ser rejeitado (1085); o `vRec` pode ir até o `vTotDFe` (531); e, em 2027 e 2028, com o grupo de compras governamentais, as alíquotas passam a se concentrar no ente comprador: IBS mais CBS na União, só o IBS (UF mais município) no Estado ou no Município (316, 321 e 326).
+- Testes: `SchemasCteTest` cobre os eventos 211111 e 412140 e o `dRefPgto`; `WebServiceCteUtilTest`, a URL do 211111.
+
 ### Correções
 
 - `EventosEnum.EPEC` tinha o código `110140`, que é o EPEC da NF-e; agora é `110113`, o do CT-e. `EventosEnum.EPEC` e `Cte.epecCte` ficam `@Deprecated`, porque a SEFAZ deixou de aceitar o evento EPEC (NT 2026.004, rejeição 629).
 - DACTE de CT-e em Contingência Offline (`tpEmis=2`) sem protocolo não sai mais com a marca "SEM VALOR FISCAL": como no EPEC, ele é impresso antes da autorização. Novo `DacteDTO.isContingenciaOffline()`.
 - QR Code do CT-e: o parâmetro `sign` passa a ir também no EPEC (`tpEmis=4`), e não só na Contingência Offline (`tpEmis=2`), como pedem as regras G215/G217 da NT 2026.004. Com `tpEmis=4`, o `criaQRCode` passa a exigir o certificado na configuração.
-- Eventos com `valida=true`: além do envelope (`eventoCTe_v4.00.xsd`, que aceita qualquer conteúdo em `detEvento`), o conteúdo do `detEvento` passa a ser validado no XSD do próprio evento (`evCancCTe`, `evCCeCTe`, `evApropriaCredPres`...). A pasta de schemas precisa ter o XSD do evento enviado; senão, a validação lança `CteException` ("Schema Cte não Localizado"). Como no restante da validação, erros de enumeração, padrão, tamanho máximo e tipo de dado continuam ignorados: a conferência pega estrutura (campo faltando, fora de ordem ou de outro evento).
+- Eventos com `valida=true`: além do envelope (`eventoCTe_v4.00.xsd`, que aceita qualquer conteúdo em `detEvento`), o conteúdo do `detEvento` passa a ser validado no XSD do próprio evento (`evCancCTe`, `evCCeCTe`, `evApropriaCredPres`...). A pasta de schemas precisa ter o XSD do evento enviado; senão, a validação lança `CteException` ("Schema Cte não Localizado"). A conferência pega tanto a estrutura (campo faltando, fora de ordem ou de outro evento) quanto valores fora do schema (enumeração, padrão, tamanho ou tipo).
 
 ## v4.00.16 - 28/11/2026
 

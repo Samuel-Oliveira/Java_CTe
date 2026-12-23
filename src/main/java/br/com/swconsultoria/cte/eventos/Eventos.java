@@ -7,6 +7,7 @@ import br.com.swconsultoria.cte.dom.enuns.AssinaturaEnum;
 import br.com.swconsultoria.cte.dom.enuns.ServicosEnum;
 import br.com.swconsultoria.cte.exception.CteException;
 import br.com.swconsultoria.cte.util.ObjetoCTeUtil;
+import br.com.swconsultoria.cte.util.StubUtil;
 import br.com.swconsultoria.cte.util.WebServiceCteUtil;
 import br.com.swconsultoria.cte.wsdl.cte_recepcao_evento.CTeRecepcaoEventoV4Stub;
 import lombok.extern.java.Log;
@@ -95,6 +96,7 @@ public class Eventos {
         String url = WebServiceCteUtil.getUrl(config, tipoEvento);
 
         CTeRecepcaoEventoV4Stub stub = new CTeRecepcaoEventoV4Stub(url);
+        StubUtil.configuraHttpClient(stub, config, url);
         // Timeout
         if (ObjetoCTeUtil.verifica(config.getTimeout()).isPresent()) {
             stub._getServiceClient().getOptions().setProperty(HTTPConstants.SO_TIMEOUT, config.getTimeout());

@@ -30,7 +30,9 @@ public enum ServicosEnum {
     INSUCESSO_ENTREGA(Constants.RECEPCAO_EVENTO_4_00, "evIECTe_v4.00.xsd"),
     CANCELA_INSUCESSO_ENTREGA(Constants.RECEPCAO_EVENTO_4_00, "evCancIECTe_v4.00.xsd"),
     /** Evento 211110, enviado pelo tomador e autorizado só na SVRS (NT 2026.004). */
-    APROPRIACAO_CREDITO_PRESUMIDO(Constants.RECEPCAO_EVENTO_4_00, "evApropriaCredPres_v4.00.xsd");
+    APROPRIACAO_CREDITO_PRESUMIDO(Constants.RECEPCAO_EVENTO_4_00, "evApropriaCredPres_v4.00.xsd"),
+    /** Evento 211111, enviado pelo tomador e autorizado só na SVRS (NT 2026.004 v1.02). */
+    ESTORNO_APROPRIACAO_CREDITO_PRESUMIDO(Constants.RECEPCAO_EVENTO_4_00, "evEstornoApropCredPres_v4.00.xsd");
 
     private final String servico;
     private final String xsd;

@@ -339,4 +339,21 @@ public class Cte {
 
     }
 
+    /**
+     * Metodo para Evento Estorno da Apropriação de Crédito Presumido (211111), enviado pelo tomador do serviço
+     * para estornar valores de um evento 211110 já autorizado. Autorizado só na SVRS, qualquer que seja a UF
+     * (NT 2026.004 v1.02).
+     *
+     * @param configuracoesCte
+     * @param evento
+     * @param valida
+     * @return
+     * @throws CteException
+     */
+    public static TRetEvento estornoApropriacaoCreditoPresumido(ConfiguracoesCte configuracoesCte, TEvento evento, boolean valida) throws CteException {
+
+        return EstornoApropriacaoCreditoPresumido.eventoEstornoApropriacaoCreditoPresumido(ConfiguracoesUtil.iniciaConfiguracoes(configuracoesCte), evento, valida);
+
+    }
+
 }
