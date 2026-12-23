@@ -1,6 +1,6 @@
 # Notas de versão
 
-## Próxima versão
+## v4.00.17 - 23/12/2026
 
 ### Assinatura: certificado trocado entre empresas
 
@@ -35,6 +35,7 @@ A pasta `schemas/` passa para o pacote da NT 2026.005 RTC SN v1.01, que já traz
 - DACTE de CT-e em Contingência Offline (`tpEmis=2`) sem protocolo não sai mais com a marca "SEM VALOR FISCAL": como no EPEC, ele é impresso antes da autorização. Novo `DacteDTO.isContingenciaOffline()`.
 - QR Code do CT-e: o parâmetro `sign` passa a ir também no EPEC (`tpEmis=4`), e não só na Contingência Offline (`tpEmis=2`), como pedem as regras G215/G217 da NT 2026.004. Com `tpEmis=4`, o `criaQRCode` passa a exigir o certificado na configuração.
 - Eventos com `valida=true`: além do envelope (`eventoCTe_v4.00.xsd`, que aceita qualquer conteúdo em `detEvento`), o conteúdo do `detEvento` passa a ser validado no XSD do próprio evento (`evCancCTe`, `evCCeCTe`, `evApropriaCredPres`...). A pasta de schemas precisa ter o XSD do evento enviado; senão, a validação lança `CteException` ("Schema Cte não Localizado"). A conferência pega tanto a estrutura (campo faltando, fora de ordem ou de outro evento) quanto valores fora do schema (enumeração, padrão, tamanho ou tipo).
+- `IbsCbsUtil`: um `cClassTrib` inexistente ou vazio não herda mais o CST, a classificação nem a tributação regular da prestação anterior, e uma classificação sem `cClassTrib` no JSON não causa mais `NullPointerException`. Use uma instância por documento: os totais acumulam.
 
 ## v4.00.16 - 28/11/2026
 
