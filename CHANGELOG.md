@@ -2,6 +2,13 @@
 
 ## Próxima versão
 
+### Assinatura: certificado trocado entre empresas
+
+- Em assinaturas simultâneas com certificados diferentes, o XML de uma empresa podia sair assinado com a chave ou o certificado de outra. O `Assinar` guardava os dois em campos estáticos; agora são locais a cada chamada. A API pública e o XML não mudam. É a mesma correção da java-nfe 4.3.4.
+- Vale para tudo o que a biblioteca assina: CT-e, CT-e OS, CT-e Simplificado e eventos. Merece atenção a segunda assinatura feita por `CancelamentoUtil.criaProcEventoCancelamento` e `CartaCorrecaoUtil`, que só monta o XML guardado pelo emissor: a SEFAZ não a recebe, então um certificado trocado ali não gerava rejeição.
+- A conexão com a SEFAZ é outro ponto e não mudou: o certificado do SSL continua valendo para o processo inteiro, porque os serviços desta biblioteca ainda não usam o modo multithreading do `Certificado`.
+- Novo `AssinarConcorrenteTest`, com dois certificados autoassinados e fictícios (`src/test/resources/assinar-empresa-*.pfx`).
+
 ### Correções
 
 - `EventosEnum.EPEC` tinha o código `110140`, que é o EPEC da NF-e; agora é `110113`, o do CT-e. `EventosEnum.EPEC` e `Cte.epecCte` ficam `@Deprecated`, porque a SEFAZ deixou de aceitar o evento EPEC (NT 2026.004, rejeição 629).

@@ -44,9 +44,6 @@ import java.util.List;
  */
 public class Assinar {
 
-    private static PrivateKey privateKey;
-    private static KeyInfo keyInfo;
-
     private Assinar() {}
 
     /**
@@ -72,9 +69,9 @@ public class Assinar {
             Document document = documentFactory(xml);
             XMLSignatureFactory signatureFactory = XMLSignatureFactory.getInstance("DOM");
             ArrayList<Transform> transformList = signatureFactory(signatureFactory);
-            loadCertificates(config, signatureFactory);
+            ChaveAssinatura chave = loadCertificates(config, signatureFactory);
 
-            assinarCTe(tipoAssinatura, signatureFactory, transformList, privateKey, keyInfo, document);
+            assinarCTe(tipoAssinatura, signatureFactory, transformList, chave.privateKey, chave.keyInfo, document);
 
             return outputXML(document);
         } catch (SAXException | IOException | ParserConfigurationException | NoSuchAlgorithmException
@@ -130,7 +127,7 @@ public class Assinar {
         return docBuilder.parse(new InputSource(new StringReader(xml)));
     }
 
-    private static void loadCertificates(ConfiguracoesCte config, XMLSignatureFactory signatureFactory)
+    private static ChaveAssinatura loadCertificates(ConfiguracoesCte config, XMLSignatureFactory signatureFactory)
             throws KeyStoreException, NoSuchAlgorithmException, UnrecoverableEntryException, CertificadoException {
 
         Certificado certificado = config.getCertificado();
@@ -138,14 +135,27 @@ public class Assinar {
 
         KeyStore.PrivateKeyEntry pkEntry = (KeyStore.PrivateKeyEntry) keyStore.getEntry(certificado.getNome(),
                 new KeyStore.PasswordProtection(ObjetoCTeUtil.verifica(certificado.getSenha()).orElse("").toCharArray()));
-        privateKey = pkEntry.getPrivateKey();
 
         KeyInfoFactory keyInfoFactory = signatureFactory.getKeyInfoFactory();
         List<X509Certificate> x509Content = new ArrayList<>();
 
         x509Content.add(CertificadoService.getCertificate(certificado, keyStore));
         X509Data x509Data = keyInfoFactory.newX509Data(x509Content);
-        keyInfo = keyInfoFactory.newKeyInfo(Collections.singletonList(x509Data));
+        KeyInfo keyInfo = keyInfoFactory.newKeyInfo(Collections.singletonList(x509Data));
+
+        return new ChaveAssinatura(pkEntry.getPrivateKey(), keyInfo);
+    }
+
+    /** Chave e certificado de uma única assinatura. Nunca em campo estático: outra empresa pode assinar ao mesmo tempo. */
+    private static final class ChaveAssinatura {
+
+        private final PrivateKey privateKey;
+        private final KeyInfo keyInfo;
+
+        private ChaveAssinatura(PrivateKey privateKey, KeyInfo keyInfo) {
+            this.privateKey = privateKey;
+            this.keyInfo = keyInfo;
+        }
     }
 
     private static String outputXML(Document doc) throws CteException {
