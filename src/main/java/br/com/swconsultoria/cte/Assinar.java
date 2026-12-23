@@ -164,7 +164,7 @@ public class Assinar {
             TransformerFactory tf = TransformerFactory.newInstance();
             Transformer trans = tf.newTransformer();
             trans.transform(new DOMSource(doc), new StreamResult(os));
-            return os.toString()
+            return os.toString("UTF-8")
                     .replace(System.lineSeparator(), "")
                     .replace(" standalone=\"no\"", "");
         } catch (TransformerException | IOException e) {

@@ -41,7 +41,7 @@ certificado.setModoMultithreading(true);
 ConfiguracoesCte config = ConfiguracoesCte.criarConfiguracoes(EstadosEnum.GO, AmbienteEnum.HOMOLOGACAO, certificado, "caminho/schemas");
 ```
 
-Com `setCacert`, informe um `InputStream` novo a cada chamada: ele é lido uma única vez.
+Com `setCacert`, crie uma `ConfiguracoesCte` por chamada, cada uma com o seu `InputStream`: ele é lido uma única vez.
 
 ## Impressão do DACTE
 
