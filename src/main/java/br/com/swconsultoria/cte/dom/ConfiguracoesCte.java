@@ -169,8 +169,8 @@ public class ConfiguracoesCte {
 
         log.info(String.format("JAVA-CTE | Samuel Oliveira | samuel@swconsultoria.com.br " +
                         "| VERSAO=%s | DATA_VERSAO=%s | PASTA_SCHEMAS=%s | AMBIENTE=%s | ESTADO=%s",
-                "4.00.16",
-                "28/11/2026",
+                "4.00.17",
+                "23/12/2026",
                 pastaSchemas,
                 ambiente,
                 estado.getNome().toUpperCase()));

@@ -1,4 +1,4 @@
-# Java-CTe [![MIT License](https://img.shields.io/github/license/Samuel-Oliveira/Java_CTe.svg) ](https://github.com/Samuel-Oliveira/Java_CTe/blob/master/LICENSE) [![Maven Central](https://img.shields.io/maven-central/v/br.com.swconsultoria/java-cte.svg?label=Maven%20Central)](https://search.maven.org/artifact/br.com.swconsultoria/java-cte/4.00.16/jar)
+# Java-CTe [![MIT License](https://img.shields.io/github/license/Samuel-Oliveira/Java_CTe.svg) ](https://github.com/Samuel-Oliveira/Java_CTe/blob/master/LICENSE) [![Maven Central](https://img.shields.io/maven-central/v/br.com.swconsultoria/java-cte.svg?label=Maven%20Central)](https://search.maven.org/artifact/br.com.swconsultoria/java-cte/4.00.17/jar)
 API Java para consumo do WebService de CTe
 
 ## Dúvidas, Sugestões ou Consultoria
@@ -18,14 +18,14 @@ Para Iniciar :
 <dependency>
     <groupId>br.com.swconsultoria</groupId>
     <artifactId>java-cte</artifactId>
-    <version>4.00.16</version>
+    <version>4.00.17</version>
 </dependency>
 ```
 
 - Gradle :
 ```groovy
 dependencies {
-    implementation "br.com.swconsultoria:java-cte:4.00.16"
+    implementation "br.com.swconsultoria:java-cte:4.00.17"
 }
 ```
 
@@ -161,6 +161,16 @@ import br.com.swconsultoria.cte.schema_400_eventos.TEvento;
 ________________________________________________________________________________________________
 
 # Historico de Versões
+
+## v4.00.17 - 23/12/2026 - Schemas PL. RTC NT 2026.005 SN v1.01 (02/12/2026)
+- Corrigido certificado trocado entre empresas em assinaturas simultâneas
+- Os serviços passam a respeitar o modo multithreading do `Certificado`: conexão com o certificado de cada empresa. É preciso ligar o modo (ver "Várias empresas no mesmo processo")
+- Atualização dos schemas XSD para a NT 2026.005 RTC SN v1.01, que inclui a NT 2026.004 RTC v1.02. Atualize a sua pasta de schemas
+- **Breaking change**: a classe do evento 412140 passa de `EvTributacaoSN` para `EvTribSN`
+- Novo evento de Estorno da Apropriação de Crédito Presumido (211111): `Cte.estornoApropriacaoCreditoPresumido`
+- Eventos com `valida=true` passam a validar também o conteúdo do `detEvento`
+- Corrigidos o código do EPEC, a marca do DACTE em Contingência Offline e o `sign` do QR Code no EPEC
+- Corrigido `IbsCbsUtil`: `cClassTrib` herdado da prestação anterior e NPE com classificação sem `cClassTrib`
 
 ## v4.00.16 - 28/11/2026 - Schemas PL. RTC NT 2026.005 SN v1.00 (11/11/2026)
 - Atualização dos schemas XSD para a NT 2026.005 RTC SN v1.00, que inclui a NT 2026.004 RTC v1.01
