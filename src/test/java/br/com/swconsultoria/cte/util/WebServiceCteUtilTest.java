@@ -133,12 +133,12 @@ class WebServiceCteUtilTest {
         config.setAmbiente(ambiente);
         config.setArquivoWebService(TEMP_WS_FILE);
 
-        // Evento 211110: autorizacao exclusiva na SVRS (NT 2026.004), mesmo para SP, MG, MS, MT e PR
-        String url = WebServiceCteUtil.getUrl(config, ServicosEnum.APROPRIACAO_CREDITO_PRESUMIDO);
+        // Eventos 211110 e 211111: autorizacao exclusiva na SVRS (NT 2026.004), mesmo para SP, MG, MS, MT e PR
         String esperado = AmbienteEnum.HOMOLOGACAO.equals(ambiente)
                 ? "https://cte-homologacao.svrs.rs.gov.br/ws/CTeRecepcaoEventoV4/CTeRecepcaoEventoV4.asmx"
                 : "https://cte.svrs.rs.gov.br/ws/CTeRecepcaoEventoV4/CTeRecepcaoEventoV4.asmx";
-        assertEquals(esperado, url);
+        assertEquals(esperado, WebServiceCteUtil.getUrl(config, ServicosEnum.APROPRIACAO_CREDITO_PRESUMIDO));
+        assertEquals(esperado, WebServiceCteUtil.getUrl(config, ServicosEnum.ESTORNO_APROPRIACAO_CREDITO_PRESUMIDO));
     }
 
     @Test
@@ -149,8 +149,9 @@ class WebServiceCteUtilTest {
         config.setArquivoWebService(TEMP_WS_FILE);
         config.setContigenciaSVC(true);
 
-        String url = WebServiceCteUtil.getUrl(config, ServicosEnum.APROPRIACAO_CREDITO_PRESUMIDO);
-        assertEquals("https://cte.svrs.rs.gov.br/ws/CTeRecepcaoEventoV4/CTeRecepcaoEventoV4.asmx", url);
+        String esperado = "https://cte.svrs.rs.gov.br/ws/CTeRecepcaoEventoV4/CTeRecepcaoEventoV4.asmx";
+        assertEquals(esperado, WebServiceCteUtil.getUrl(config, ServicosEnum.APROPRIACAO_CREDITO_PRESUMIDO));
+        assertEquals(esperado, WebServiceCteUtil.getUrl(config, ServicosEnum.ESTORNO_APROPRIACAO_CREDITO_PRESUMIDO));
     }
 
     private static Stream<Object[]> provideEstadosAmbientes() {

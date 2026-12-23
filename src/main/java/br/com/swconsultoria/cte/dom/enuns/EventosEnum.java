@@ -17,6 +17,8 @@ public enum EventosEnum {
     EPEC("110113"),
     /** Apropriação de Crédito Presumido, enviado pelo tomador (NT 2026.004). */
     APROPRIACAO_CREDITO_PRESUMIDO("211110"),
+    /** Estorno da Apropriação de Crédito Presumido, enviado pelo tomador (NT 2026.004 v1.02). */
+    ESTORNO_APROPRIACAO_CREDITO_PRESUMIDO("211111"),
     /** Tributação do Simples Nacional, gerado pela Administração Tributária (NT 2026.005). */
     TRIBUTACAO_SN("412140"),
     /** Cancelamento da Tributação do Simples Nacional, gerado pela Administração Tributária (NT 2026.005). */

@@ -167,8 +167,10 @@ public class WebServiceCteUtil {
             lookupSectionKey = "CTe_AN_" + sufixoAmbiente;
         }
 
-        // Apropriacao de Credito Presumido (211110): autorizacao exclusiva na SVRS (NT 2026.004), inclusive em contingencia
-        boolean exclusivoSvrs = servico.equals(ServicosEnum.APROPRIACAO_CREDITO_PRESUMIDO);
+        // Apropriacao de Credito Presumido (211110) e o seu estorno (211111): autorizacao exclusiva na SVRS (NT 2026.004),
+        // inclusive em contingencia
+        boolean exclusivoSvrs = servico.equals(ServicosEnum.APROPRIACAO_CREDITO_PRESUMIDO)
+                || servico.equals(ServicosEnum.ESTORNO_APROPRIACAO_CREDITO_PRESUMIDO);
         if (exclusivoSvrs) {
             lookupSectionKey = "CTe_SVRS_" + sufixoAmbiente;
         }

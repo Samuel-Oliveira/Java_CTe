@@ -9,6 +9,17 @@
 - A conexão com a SEFAZ é outro ponto e não mudou: o certificado do SSL continua valendo para o processo inteiro, porque os serviços desta biblioteca ainda não usam o modo multithreading do `Certificado`.
 - Novo `AssinarConcorrenteTest`, com dois certificados autoassinados e fictícios (`src/test/resources/assinar-empresa-*.pfx`).
 
+### Schemas PL_CTe_400 NT 2026.005 RTC SN v1.01 (SVRS, 02/12/2026)
+
+A pasta `schemas/` passa para o pacote da NT 2026.005 RTC SN v1.01, que já traz o da NT 2026.004 RTC v1.02. As duas entraram em produção em 14/12/2026. Mudaram `cteModalDutoviario_v4.00.xsd`, `cteTiposBasico_v4.00.xsd` e `evTributacaoSN_v1.00.xsd`, e entrou `evEstornoApropCredPres_v4.00.xsd`; os demais arquivos do pacote vieram iguais. O `schemas.zip` foi regerado.
+
+- **QUEBRA DE COMPILAÇÃO** (vinda do Schema): a raiz do evento 412140 passou de `evTributacaoSN` para `evTribSN`, então a classe `EvTributacaoSN` agora é `EvTribSN`, com os mesmos campos, e o método do `ObjectFactory` é `createEvTribSN()`. O evento é gerado pela Administração Tributária: só afeta quem lê o XML dele. O arquivo continua `evTributacaoSN_v1.00.xsd`.
+- Novo evento de Estorno da Apropriação de Crédito Presumido (211111), do tomador, para estornar valores de um evento 211110 autorizado. Vai sempre para a SVRS, inclusive em contingência SVC: classe `EvEstornoApropCredPres`, `Cte.estornoApropriacaoCreditoPresumido(config, evento, valida)`, `ServicosEnum` e `EventosEnum.ESTORNO_APROPRIACAO_CREDITO_PRESUMIDO`.
+- Modal dutoviário: nova tag opcional `dRefPgto` (data de referência do pagamento), `Duto.getDRefPgto()` / `setDRefPgto(String)`.
+- E-mail (`TEmail`) com padrão mais rígido: não aceita espaço e exige ao menos 2 caracteres depois do último ponto. A validação local ignora erros de padrão, então um e-mail fora dele só é recusado pela SEFAZ.
+- Só regras de validação da SEFAZ, sem mudança de leiaute: o CT-e Globalizado (`indGlobalizado`) passa a ser rejeitado (1085); o `vRec` pode ir até o `vTotDFe` (531); e, em 2027 e 2028, com o grupo de compras governamentais, as alíquotas de IBS e CBS se somam no ente comprador (316, 321 e 326).
+- Testes: `SchemasCteTest` cobre os eventos 211111 e 412140 e o `dRefPgto`; `WebServiceCteUtilTest`, a URL do 211111.
+
 ### Correções
 
 - `EventosEnum.EPEC` tinha o código `110140`, que é o EPEC da NF-e; agora é `110113`, o do CT-e. `EventosEnum.EPEC` e `Cte.epecCte` ficam `@Deprecated`, porque a SEFAZ deixou de aceitar o evento EPEC (NT 2026.004, rejeição 629).
